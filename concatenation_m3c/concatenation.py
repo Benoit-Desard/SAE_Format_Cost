@@ -64,7 +64,7 @@ def recuperer_entete_feuille(chemin_fichier, nom_onglet):
         print(f"Erreur lors de la récupération des premières lignes : {e}")
         return None
 
-def recuperer_tab_central(chemin_fichier, nom_onglet):
+def insertion_tab_central_sql(chemin_fichier, nom_onglet):
     """
     Récupère le tableau central d'une feuille Excel.
     """
@@ -88,8 +88,7 @@ def recuperer_tab_central(chemin_fichier, nom_onglet):
 
         for _, ligne in df.iterrows():
             if not pd.isna(ligne["N° PN"]):
-                print(ligne["code Apogée"], ligne["N° PN"], ligne["Intitulés"])
-        return df
+                print(ligne["code Apogée"], ligne["N° PN"], ligne["Intitulé"])
 
     except Exception as e:
         print(f"Erreur lors de la récupération du tableau central : {e}")
@@ -133,7 +132,7 @@ if os.path.exists(fichier_exemple):
         print(f"Ligne {idx} : {entete}")"""
 
     print("\n--- Récupération du tableau central de la feuille 'BUT1 chimie' ---")
-    recuperer_tab_central(
+    insertion_tab_central_sql(
         chemin_fichier=fichier_exemple,
         nom_onglet=feuille_exemple
     )
