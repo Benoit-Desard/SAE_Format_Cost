@@ -20,3 +20,6 @@ Pour cette première semaine, à titre collectif d'une part, les livrables atten
         contraintes non fonctionnelles : performance (tps de réponse, tps d'exécution), sécurité (identification, authentification, preuve, droits), accessibilité
 
 D'autre part, à titre individuel, nous vous demandons de rendre compte de votre activité professionnelle exercée tout au long de la vie du projet dans un rapport individuel. Autrement dit, il s'agit de démontrer quelles compétences ou quels apprentissages critiques ( voir document SAE 3.01a ) vous avez mis en œuvre lors de vos différentes actions. Cela devra s'appuyer sur des exemples concrets.
+
+## Initialisation du projet
+
