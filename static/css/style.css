@@ -1,0 +1,16 @@
+/*met le h1 aligné à coté de l'image*/
+
+h1 {
+    color: #ffffff;
+    background-color: #800080;
+    flex-grow: 1;
+    padding-top: 50;
+}
+
+header {
+    text-align: center;
+    display: flex;
+}
+
+
+
