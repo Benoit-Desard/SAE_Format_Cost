@@ -12,7 +12,7 @@ DROP TABLE IF EXISTS COUTS;
 DROP TABLE IF EXISTS DICIPLINE;
 
 CREATE TABLE DEPARTEMENT(
-    codeDpt INT PRIMARY KEY,
+    codeDpt VARCHAR(3) PRIMARY KEY,
     nomDep VARCHAR(6)
 );
 
@@ -25,7 +25,7 @@ CREATE TABLE NIVEAU(
 );
 
 CREATE TABLE CONTENIR(
-    codeDpt INT,
+    codeDpt VARCHAR(3),
     idNiv INT,
     PRIMARY KEY (codeDpt, idNiv)
 );
@@ -49,38 +49,39 @@ CREATE TABLE SPECIALISER(
 
 CREATE TABLE HORAIRES(
     idHor INT PRIMARY KEY,
-    nbHeureCM DECIMAL(2,2),
-    nbHeureTP DECIMAL(2,2),
-    nbHeureTD DECIMAL(2,2),
-    nbHeureAutonom DECIMAL(2,2)
+    nbHeureCM DECIMAL(6,2),
+    nbHeureTP DECIMAL(6,2),
+    nbHeureTD DECIMAL(6,2),
+    nbHeureAutonom DECIMAL(6,2)
 );
 
 CREATE TABLE COUTS(
     idCout INT PRIMARY KEY,
-    coutCM DECIMAL(3,3),
-    coutTP DECIMAL(3,3),
-    coutTD DECIMAL(3,3),
-    coutAutonomie DECIMAL(3,3),
-    coutStage DECIMAL(3,3),
-    coutTotal DECIMAL(3,3)
+    coutCM DECIMAL(6,2),
+    coutTP DECIMAL(6,2),
+    coutTD DECIMAL(6,2),
+    coutAutonomie DECIMAL(6,2),
+    coutStage DECIMAL(6,2),
+    coutTotal DECIMAL(6,2)
 );
 
 CREATE TABLE COURS(
-    codePN INT PRIMARY KEY,
+    codePN VARCHAR(20),
     mutualite VARCHAR(3),
     Intitule VARCHAR(150),
     nbGroupCM INT,
     nbGroupTP INT,
     nbGroupTD INT,
     remarque VARCHAR(100),
-    idCout INT
+    idCout INT,
+    Primary KEY (codePN, Intitule)
 );
 
 CREATE TABLE APPRENDRE(
     idParc INT,
     idSem INT,
     idHor INT,
-    codePN INT,
+    codePN VARCHAR(20),
     PRIMARY KEY (idParc, idSem, idHor)
 );
 
@@ -90,7 +91,7 @@ CREATE TABLE DICIPLINE(
 );
 
 CREATE TABLE ENSEIGNER(
-    codePN INT,
+    codePN VARCHAR(20),
     codeCNU INT,
     PRIMARY KEY (codePN, codeCNU)
 );
