@@ -23,3 +23,26 @@ D'autre part, à titre individuel, nous vous demandons de rendre compte de votre
 
 ## Initialisation du projet
 
+1. Créer l'environnement virtuel :
+
+    ```bash
+    virtualenv -p python3 venv
+    ```
+
+2. Activer l'environnement virtuel :
+
+    ```bash
+    source venv/bin/activate
+    ```
+
+3. Installer les dépendances :
+
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+4. Exporter les requirements dans un fichier requirements.txt :
+
+    ```bash
+    pip freeze > requirements.txt
+    ```
