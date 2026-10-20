@@ -1,0 +1,62 @@
+<html> 
+    <head>
+        <meta charset="UTF-8">
+        <title> Form@Cost'O </title>
+        <link rel="stylesheet" href="../static/css/style.css">
+    </head>
+    <body>
+    <header class="header">
+        <img class="header-logo" src="../static/images/logo.png" alt="Logo de l'IUT'O">
+        <div class="header-title-div">
+            <h1 class="header-title">Form@Cost'O</h1>
+            <!-- TODO: rajouter un menu ? -->
+        </div>
+    </header>
+    <!-- {% extends base.html %}
+    {% block main %} -->
+    <h1 class="consultation-title">Consultation</h1>
+    <section class="consultation-dropboxes-section">
+        <form action="/consultation/research" method="POST">
+            <div class="consultation-dropbox-div" id="consultation-dropbox-departement-div">
+                <label for="departements">Choisissez un département :</label>
+                <select name="departements" class="consultation-dropbox" id="consultation-dropbox-departements" onchange="handleNiveauxVisibility()">
+                    <!-- {% for d in departements %} -->
+                    <option value="">...</option>
+                    <option value="centre val de loire">Centre val de Loire</option>
+                    <option value="loiret">Loiret</option>
+                    <option value="ain">Ain</option>
+                    <!-- {% endfor %} -->
+                </select>
+            </div>
+            <div class="consultation-dropbox-div" id="consultation-dropbox-niveaux-div">
+                <label for="niveaux">Choisissez un niveau :</label>
+                <select name="niveaux" class="consultation-dropbox" id="consultation-dropbox-niveaux" onchange="handleParcoursVisibility()">
+                    <!-- {% for n in niveaux %} -->
+                    <option value="">...</option>
+                    <option value="l1">Première année</option>
+                    <option value="l1">Deuxième année</option>
+                    <option value="l1">Troisième année</option>
+                    <!-- {% endfor %} -->
+                </select>
+            </div>
+            <div class="consultation-dropbox-div" id="consultation-dropbox-parcours-div">
+                <label for="parcours">Choisissez un parcours :</label>
+                <select name="parcours" class="consultation-dropbox" id="consultation-dropbox-parcours" onchange="handleSubmitVisibility()">
+                    <!-- {% for p in parcours %} -->
+                    <option value="">...</option>
+                    <option value="parcours a">Parcours A</option>
+                    <option value="parcours b">Parcours B</option>
+                    <option value="parcours c">Parcours C</option>
+                    <!-- {% endfor %} -->
+                </select>
+            </div>
+            <div class="consultation-sumbit-button-div" id="consultation-sumbit-button-div">
+                <input type="submit" value="Submit" class="consultation-sumbit-button">
+                </input>
+            </div>
+        </form>
+    </section>
+    <!-- {% endblock %} -->
+    </body>
+    <script src="../static/scripts/consultation.js"></script>
+</html>

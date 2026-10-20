@@ -33,6 +33,62 @@
     align-content: center;
 }
 
+.consultation-title {
+    text-align: center;
+    font-size: 5vh;
+}
+
+.consultation-dropboxes-section {
+    margin: 5vh auto;
+    background-color: #b06799;
+    width: 20vw;
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: auto auto auto;
+    row-gap: 1vh;
+    padding: 1.5vh 1.2vw;
+    border-radius: 20px;
+}
+
+.consultation-dropbox-div {
+    display: grid;
+    grid-template-columns: auto;
+}
+
+#consultation-dropbox-niveaux-div,
+#consultation-dropbox-parcours-div {
+    display: none;
+}
+
+.consultation-dropbox {
+    cursor: pointer;
+    padding: .5vh .8vw;
+    margin: .5vh 1vw;
+    background-color: #d0b7c9;
+    border-color: #80476e;
+    border-style: solid;
+    border-radius: 10px;
+    border-width: 2px;
+}
+
+/* TODO: intérieurdes dropboxes */
+
+.consultation-sumbit-button-div {
+    display: none;
+    text-align: center;
+}
+
+.consultation-sumbit-button {
+    background-color: #d0b7c9;
+    width: 40%;
+    margin: 0 auto;
+    padding: .8vh .5vw;
+    border-radius: 10px;
+    border-style: solid;
+    border-color: #80476e;
+    border-width: 2px;
+    cursor: pointer;
+
 .notifications-notif-section {
     margin: 0 15vw;
     display: grid;
