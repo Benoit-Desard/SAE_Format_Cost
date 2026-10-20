@@ -1,4 +1,5 @@
-from sqlalchemy import registry, Column, Integer, Text, ForeignKey, Table
+from sqlalchemy import Column, Integer, Text, ForeignKey, Table
+from sqlalchemy.orm import registry
 from sqlalchemy.orm import relationship
 
 mapper_registry = registry()
@@ -57,6 +58,12 @@ class Appartenir(Base):
     le_niveau = relationship("Niveau", back_populates="appartenance")
     le_semestre = relationship("Semestre", back_populates="appartenance")
     le_parcours = relationship("Parcours", back_populates="appartenance")
+
+    def __init__(self, id_niv: int, id_sem: int, id_parc: int):
+        self.id_niv = id_niv
+        self.id_sem = id_sem
+        self.id_parc = id_parc
+
 
 
 class Niveau(Base):
@@ -149,9 +156,6 @@ class Semestre(Base):
     def get_id_sem(self) -> int:
         return self.id_sem
 
-    def set_id_sem(self, id_sem: int):
-        self.id_sem = id_sem
-
     def get_nom_sem(self) -> str:
         return self.nom_sem
 
@@ -181,9 +185,6 @@ class Parcours(Base):
 
     def get_id_parc(self) -> int:
         return self.id_parc
-
-    def set_id_parc(self, id_parc: int):
-        self.id_parc = id_parc
 
     def get_nom_parc(self) -> str:
         return self.nom_parc
@@ -270,9 +271,6 @@ class Cours(Base):
 
     def get_code_pn(self) -> str:
         return self.code_pn
-
-    def set_code_pn(self, code_pn: str):
-        self.code_pn = code_pn
 
     def get_mutualite(self) -> str:
         return self.mutualite
@@ -413,9 +411,6 @@ class Dicipline(Base):
 
     def get_code_CNU(self) -> str:
         return self.code_CNU
-
-    def set_code_CNU(self, code_CNU: str):
-        self.code_CNU = code_CNU
 
     def get_nom_dicipline(self) -> str:
         return self.nom_dicipline
