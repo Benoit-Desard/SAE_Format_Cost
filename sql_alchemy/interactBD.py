@@ -77,6 +77,21 @@ class InteractBD:
             self.session.rollback()
             print("Insertion impossible")
 
+    def insert_cours(self, code_PN: str, mutualite: str, intitule: str, nb_group_cm: int, nb_group_tp: int, nb_group_td: int,
+                     remarque: str, nb_heure_cm: int, nb_heure_tp: int, nb_heure_td: int, nb_heure_autonom: int,
+                     cout_cm: int, cout_tp: int, cout_td: int, cout_autonomie: int, cout_stage: int, cout_total: int,
+                     id_parc: int, id_sem: int, id_niv: int):
+        try:
+            self.session.add(
+                Appartenir(code_PN, mutualite, intitule, nb_group_cm, nb_group_tp, nb_group_td, remarque, nb_heure_cm, nb_heure_tp,
+                           nb_heure_td, nb_heure_autonom, cout_cm, cout_tp, cout_td, cout_autonomie, cout_stage, cout_total, id_parc,
+                           id_sem, id_niv)
+            )
+            self.session.commit()
+        except SQLAlchemyError:
+            self.session.rollback()
+            print("Insertion impossible")
+
     def insert_dicipline(self, code_CNU: str, nom_dicipline: str):
         try:
             self.session.add(Dicipline(code_CNU, nom_dicipline))
