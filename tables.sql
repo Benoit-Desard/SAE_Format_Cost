@@ -17,18 +17,16 @@ CREATE TABLE DEPARTEMENT(
 );
 
 CREATE TABLE NIVEAU(
-    idNiv INT PRIMARY KEY,
+    idNiv INT,
+    codeDpt VARCHAR(3),
     nomNiv VARCHAR(4),
     nbApprenti INT,
     nbInitial INT,
-    nbEtu INT CHECK ((nbApprenti + nbInitial) <= nbEtu)
+    nbEtu INT CHECK ((nbApprenti + nbInitial) <= nbEtu),
+    PRIMARY KEY (codeDpt, idNiv),
+    FOREIGN KEY(codeDpt) REFERENCES DEPARTEMENT(codeDpt)
 );
 
-CREATE TABLE CONTENIR(
-    codeDpt VARCHAR(3),
-    idNiv INT,
-    PRIMARY KEY (codeDpt, idNiv)
-);
 
 CREATE TABLE PARCOURS(
     idParc INT PRIMARY KEY,
@@ -40,13 +38,6 @@ CREATE TABLE SEMESTRE(
     nomSem VARCHAR(4)
 );
 
-CREATE TABLE SPECIALISER(
-    idParc INT,
-    idNiv INT,
-    idSem INT,
-    PRIMARY KEY (idParc, idNiv)
-);
-
 CREATE TABLE HORAIRES(
     idHor INT PRIMARY KEY,
     nbHeureCM DECIMAL(6,2),
@@ -55,60 +46,45 @@ CREATE TABLE HORAIRES(
     nbHeureAutonom DECIMAL(6,2)
 );
 
-CREATE TABLE COUTS(
-    idCout INT PRIMARY KEY,
+CREATE TABLE COURS(
+    codePN VARCHAR(20),
+    codeDpt VARCHAR(3),
+    idNiv INT,
+    idParc INT,
+    idSem INT,
+    intitule VARCHAR(60),
+    mutualite CHAR,
+    nbGroupTD INT,
+    nbGroupTP INT,
+    nbGroupCM INT,
+    remarque VARCHAR(100),
+    idHor INT,
     coutCM DECIMAL(6,2),
     coutTP DECIMAL(6,2),
     coutTD DECIMAL(6,2),
     coutAutonomie DECIMAL(6,2),
     coutStage DECIMAL(6,2),
     coutTotal DECIMAL(6,2)
+    PRIMARY KEY(codePN,codeDpt,idNiv,idPArc,idSem),
+    FOREIGN KEY(codeDpt) REFERENCES NIVEAU(codeDpt),
+    FOREIGN KEY(idNiv) REFERENCES NIVEAU(idNIv),
+    FOREIGN KEY(idParc) REFERENCES PARCOURS(idParc),
+    FOREIGN KEY(idSem) REFERENCES SEMESTRE(idSem),
+    FOREIGN KEY(idHor) REFERENCES HORAIRES(idHor),
 );
 
-CREATE TABLE COURS(
-    codePN VARCHAR(20),
-    mutualite VARCHAR(3),
-    Intitule VARCHAR(150),
-    nbGroupCM INT,
-    nbGroupTP INT,
-    nbGroupTD INT,
-    remarque VARCHAR(100),
-    idCout INT,
-    Primary KEY (codePN, Intitule)
-);
-
-CREATE TABLE APPRENDRE(
-    idParc INT,
-    idSem INT,
-    idHor INT,
-    codePN VARCHAR(20),
-    PRIMARY KEY (idParc, idSem, idHor)
-);
-
-CREATE TABLE DICIPLINE(
-    codeCNU INT PRIMARY KEY, -- dans le tableur c'est un nb à virgule, mais il faut que l'app ajoute 2 ligne distincte.
+CREATE TABLE DISCIPLINE(
+    codeCNU INT, -- dans le tableur c'est un nb à virgule, mais il faut que l'app ajoute 2 ligne distincte.
     nomDisipline VARCHAR(150)
 );
 
 CREATE TABLE ENSEIGNER(
     codePN VARCHAR(20),
+    codeDpt VARCHAR(3),
+    idNiv INT,
+    idParc INT,
+    idSem INT,
     codeCNU INT,
-    PRIMARY KEY (codePN, codeCNU)
+    PRIMARY KEY (codePN,,codeDpt,idNiv,idPArc,idSem,codeCNU)
 );
 
-ALTER TABLE CONTENIR ADD CONSTRAINT fk_departement_cont FOREIGN KEY (codeDpt) REFERENCES DEPARTEMENT(CodeDpt);
-ALTER TABLE CONTENIR ADD CONSTRAINT fk_niveau_cont FOREIGN KEY (idNiv) REFERENCES NIVEAU(idNiv);
-
-ALTER TABLE SPECIALISER ADD CONSTRAINT fk_parcour_spe FOREIGN KEY (idParc) REFERENCES PARCOURS(idParc);
-ALTER TABLE SPECIALISER ADD CONSTRAINT fk_niveau_spe FOREIGN KEY (idNiv) REFERENCES NIVEAU(idNiv);
-ALTER TABLE SPECIALISER ADD CONSTRAINT fk_semestre_spe FOREIGN KEY (idSem) REFERENCES SEMESTRE(idSem);
-
-ALTER TABLE COURS ADD CONSTRAINT fk_couts_cours FOREIGN KEY (idCout) REFERENCES COUTS(idCout);
-
-ALTER TABLE APPRENDRE ADD CONSTRAINT fk_parcour_appr FOREIGN KEY (idParc) REFERENCES PARCOURS(idParc);
-ALTER TABLE APPRENDRE ADD CONSTRAINT fk_semestre_appr FOREIGN KEY (idSem) REFERENCES SEMESTRE(idSem);
-ALTER TABLE APPRENDRE ADD CONSTRAINT fk_horaire FOREIGN KEY (idHor) REFERENCES HORAIRES(idHor);
-ALTER TABLE APPRENDRE ADD CONSTRAINT fk_cours_appr FOREIGN KEY (codePN) REFERENCES COURS(codePN);
-
-ALTER TABLE ENSEIGNER ADD CONSTRAINT fk_cours_ens FOREIGN KEY (codePN) REFERENCES COURS(codePN);
-ALTER TABLE ENSEIGNER ADD CONSTRAINT fk_dicipline_ens FOREIGN KEY (codeCNU) REFERENCES DICIPLINE(codeCNU);
