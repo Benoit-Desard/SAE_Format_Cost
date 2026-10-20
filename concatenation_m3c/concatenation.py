@@ -40,12 +40,12 @@ def recuperer_titre_feuille(chemin_fichier, nom_onglet):
         print(f"Erreur lors de la récupération des premières lignes : {e}")
         return None
 
-def recuperer_entete_feuille(chemin_fichier, nom_onglet):
+def recuperer_entete_feuille(chemin_fichier, nom_onglet, en_tete=[6, 7]):
     """
     Récupère l'entête d'une feuille Excel.
     """
     try:
-        df = pd.read_excel(chemin_fichier, sheet_name=nom_onglet, header=[6, 7])
+        df = pd.read_excel(chemin_fichier, sheet_name=nom_onglet, header=en_tete)
         entetes = []
         for entete in df.columns:
             valeurs = [
@@ -61,7 +61,7 @@ def recuperer_entete_feuille(chemin_fichier, nom_onglet):
         return df
         
     except Exception as e:
-        print(f"Erreur lors de la récupération des premières lignes : {e}")
+        print(f"Erreur lors de la récupération de l'entête : {e}")
         return None
 
 def insertion_tab_central_sql(chemin_fichier, nom_onglet):
@@ -101,35 +101,6 @@ feuille_exemple = 'BUT1 chimie'
 if os.path.exists(fichier_exemple):
     ligne_recherchee = 0
     colonne_recherchee = 0
-    """
-    print(f"--- Recherche de la case brute [{ligne_recherchee}, {colonne_recherchee}] ---")
-    
-    resultat = recuperer_valeur_case_brute(
-        chemin_fichier=fichier_exemple,
-        nom_onglet=feuille_exemple,
-        ligne_idx=ligne_recherchee,
-        colonne_idx=colonne_recherchee
-    )
-    
-    print(f"Valeur trouvée dans la case : {resultat}")
-
-    print("\n--- Récupération des 6 premières lignes de la feuille 'BUT1 chimie' ---")
-    titres = recuperer_titre_feuille(
-        chemin_fichier=fichier_exemple,
-        nom_onglet=feuille_exemple
-    )
-    print ("Titres récupérés :")
-    for idx, titre in enumerate(titres):
-        print(f"Ligne {idx} : {titre}")
-
-    print("\n--- Récupération de l'entête de la feuille 'BUT1 chimie' ---")
-    entetes = recuperer_entete_feuille(
-        chemin_fichier=fichier_exemple,
-        nom_onglet=feuille_exemple
-    )
-    print ("Entêtes récupérées :")
-    for idx, entete in enumerate(entetes):
-        print(f"Ligne {idx} : {entete}")"""
 
     print("\n--- Récupération du tableau central de la feuille 'BUT1 chimie' ---")
     insertion_tab_central_sql(
