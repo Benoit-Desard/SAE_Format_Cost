@@ -1,0 +1,22 @@
+{% extends base.html %}
+{% block main %}
+<body>
+    <header class="header">
+    <img class="header-logo" src="../static/images/logo.png" alt="Logo de l'IUT'O">
+    <div class="header-title-div">
+        <h1 class="header-title">Form@Cost'O</h1>
+        <!-- TODO: rajouter un menu ? -->
+    </div>
+</header>
+<section>
+    {% for n in notifications %}
+    <div>
+        <div>
+            <h3 class="notifications-notif-title">{{ n.get_title()}}</h3>
+            <p class="notifications-notif-description">{{ n.get_description() }}</p>
+        </div>
+        <div rowspan="2" class="notifications-notif-check-read not-read">✓</div>
+    {% endfor %}
+</section>
+</body>
+{% endblock %}

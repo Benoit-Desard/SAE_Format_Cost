@@ -7,6 +7,8 @@
     margin: 0;
     left: 0;
     right: 0;
+    
+    transition: .4s;
 }
 
 .header {
@@ -86,4 +88,43 @@
     border-color: #80476e;
     border-width: 2px;
     cursor: pointer;
+
+.notifications-notif-section {
+    margin: 0 15vw;
+    display: grid;
+    grid-template-columns: 70vw;
+    row-gap: 1.5vh;
+}
+
+.notifications-notif-div {
+    background-color: #b06799;
+    padding: 1.5vh 1.2vw;
+    border-radius: 1vw;
+    display: grid;
+    grid-template-columns: auto 2vw;
+}
+
+.notifications-notif-title {
+    text-decoration: underline;
+    font-size: 2vh;
+}
+
+.notifications-notif-description {
+    margin: .2vh 0 0 .5vw;
+}
+
+.notifications-notif-check-read.not-read {
+    display: block;
+    font-size: 3vh;
+    text-align: center;
+    margin: auto 0;
+    cursor: pointer;
+}
+
+.notifications-notif-check-read.not-read:hover {
+    scale: 1.4;
+}
+
+.notifications-notif-check-read {
+    display: none;
 }
