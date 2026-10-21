@@ -523,13 +523,10 @@ def recup_insert_tabs(base, fichier, feuille):
     else:
         print("Fichier non trouvé.")
 
-#user = input("Entrez votre nom d'utilisateur : ")
+user = input("Entrez votre nom d'utilisateur : ")
 mdp = getpass("Entrez votre mot de passe : ")
-#nom_db = input("Entrez le nom de la base de données : ")
-#input_file = input("Entrez le chemin des fichiers Excel : ")
-user = "o22502525"
-nom_db = "DBo22502525"
-input_file = "Data/"
+nom_db = input("Entrez le nom de la base de données : ")
+input_file = input("Entrez le chemin des fichiers Excel : ")
 base = interactBD.InteractBD(user, mdp, nom_db)
 for fichier in os.listdir(input_file):
     if fichier.endswith('.xlsx'):
