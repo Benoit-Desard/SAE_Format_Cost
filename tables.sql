@@ -1,90 +1,128 @@
-DROP TABLE IF EXISTS CONTENIR;
-DROP TABLE IF EXISTS SPECIALISER;
-DROP TABLE IF EXISTS APPRENDRE;
-DROP TABLE IF EXISTS ENSEIGNER;
-DROP TABLE IF EXISTS DEPARTEMENT;
-DROP TABLE IF EXISTS NIVEAU;
-DROP TABLE IF EXISTS PARCOURS;
-DROP TABLE IF EXISTS SEMESTRE;
-DROP TABLE IF EXISTS HORAIRES;
-DROP TABLE IF EXISTS COURS;
-DROP TABLE IF EXISTS COUTS;
-DROP TABLE IF EXISTS DICIPLINE;
+SET FOREIGN_KEY_CHECKS = 0;
 
-CREATE TABLE DEPARTEMENT(
-    codeDpt VARCHAR(3) PRIMARY KEY,
-    nomDep VARCHAR(6)
+DROP TABLE IF EXISTS Appartenir;
+DROP TABLE IF EXISTS Enseigner;
+DROP TABLE IF EXISTS Informations_Niv;
+DROP TABLE IF EXISTS Cours;
+DROP TABLE IF EXISTS Niveau;
+DROP TABLE IF EXISTS Departement;
+DROP TABLE IF EXISTS Cout;
+DROP TABLE IF EXISTS Nb_Heure_Resrc;
+DROP TABLE IF EXISTS Discipline;
+DROP TABLE IF EXISTS Informations_Dep;
+DROP TABLE IF EXISTS Parcours;
+DROP TABLE IF EXISTS Semestre;
+DROP TABLE IF EXISTS Contenir;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE TABLE Appartenir (
+  PRIMARY KEY (id_Parc, id_Sem, id_Niv),
+  id_Parc INT NOT NULL,
+  id_Sem  INT NOT NULL,
+  id_Niv  INT NOT NULL
 );
 
-CREATE TABLE NIVEAU(
-    idNiv INT,
-    codeDpt VARCHAR(3),
-    nomNiv VARCHAR(4),
-    nbApprenti INT,
-    nbInitial INT,
-    nbEtu INT CHECK ((nbApprenti + nbInitial) <= nbEtu),
-    PRIMARY KEY (codeDpt, idNiv),
-    FOREIGN KEY(codeDpt) REFERENCES DEPARTEMENT(codeDpt)
+CREATE TABLE Cours (
+  PRIMARY KEY (Code_PN),
+  Code_PN     INT AUTO_INCREMENT NOT NULL,
+  Mutualite   VARCHAR(255),
+  Intitule    VARCHAR(255),
+  nb_Group_CM VARCHAR(255),
+  nb_Group_TP VARCHAR(255),
+  nb_Group_TD VARCHAR(255),
+  Remarque    VARCHAR(255),
+  id_Nb_HRsrc INT NOT NULL,
+  UNIQUE (id_Nb_HRsrc)
 );
 
-
-CREATE TABLE PARCOURS(
-    idParc INT PRIMARY KEY,
-    nomParc VARCHAR(5)
+CREATE TABLE Departement (
+  PRIMARY KEY (code_Dpt),
+  code_Dpt    INT AUTO_INCREMENT NOT NULL,
+  nom_Dep     VARCHAR(255),
+  id_Info_Dep INT NOT NULL,
+  UNIQUE (id_Info_Dep)
 );
 
-CREATE TABLE SEMESTRE(
-    idSem INT PRIMARY KEY,
-    nomSem VARCHAR(4)
+CREATE TABLE Discipline (
+  PRIMARY KEY (code_CNU),
+  code_CNU INT AUTO_INCREMENT NOT NULL
 );
 
-CREATE TABLE HORAIRES(
-    idHor INT PRIMARY KEY,
-    nbHeureCM DECIMAL(6,2),
-    nbHeureTP DECIMAL(6,2),
-    nbHeureTD DECIMAL(6,2),
-    nbHeureAutonom DECIMAL(6,2)
+CREATE TABLE Enseigner (
+  PRIMARY KEY (Code_PN, code_CNU),
+  Code_PN  INT NOT NULL,
+  code_CNU INT NOT NULL
 );
 
-CREATE TABLE COURS(
-    codePN VARCHAR(20),
-    codeDpt VARCHAR(3),
-    idNiv INT,
-    idParc INT,
-    idSem INT,
-    intitule VARCHAR(60),
-    mutualite CHAR,
-    nbGroupTD INT,
-    nbGroupTP INT,
-    nbGroupCM INT,
-    remarque VARCHAR(100),
-    idHor INT,
-    coutCM DECIMAL(6,2),
-    coutTP DECIMAL(6,2),
-    coutTD DECIMAL(6,2),
-    coutAutonomie DECIMAL(6,2),
-    coutStage DECIMAL(6,2),
-    coutTotal DECIMAL(6,2)
-    PRIMARY KEY(codePN,codeDpt,idNiv,idPArc,idSem),
-    FOREIGN KEY(codeDpt) REFERENCES NIVEAU(codeDpt),
-    FOREIGN KEY(idNiv) REFERENCES NIVEAU(idNIv),
-    FOREIGN KEY(idParc) REFERENCES PARCOURS(idParc),
-    FOREIGN KEY(idSem) REFERENCES SEMESTRE(idSem),
-    FOREIGN KEY(idHor) REFERENCES HORAIRES(idHor),
+CREATE TABLE Informations_Dep (
+  PRIMARY KEY (id_Info_Dep),
+  id_Info_Dep INT AUTO_INCREMENT NOT NULL,
+  Annee_Univ  VARCHAR(255),
+  Conseil_G   VARCHAR(255),
+  CFVU        VARCHAR(255)
 );
 
-CREATE TABLE DISCIPLINE(
-    codeCNU INT, -- dans le tableur c'est un nb à virgule, mais il faut que l'app ajoute 2 ligne distincte.
-    nomDisipline VARCHAR(150)
+CREATE TABLE Informations_Niv (
+  PRIMARY KEY (id_Info_Niv),
+  id_Info_Niv INT AUTO_INCREMENT NOT NULL,
+  VDI         VARCHAR(255),
+  VET         VARCHAR(255),
+  id_Niv      INT NOT NULL
 );
 
-CREATE TABLE ENSEIGNER(
-    codePN VARCHAR(20),
-    codeDpt VARCHAR(3),
-    idNiv INT,
-    idParc INT,
-    idSem INT,
-    codeCNU INT,
-    PRIMARY KEY (codePN,,codeDpt,idNiv,idPArc,idSem,codeCNU)
+CREATE TABLE Nb_Heure_Resrc (
+  PRIMARY KEY (id_Nb_HRsrc),
+  id_Nb_HRsrc          INT AUTO_INCREMENT NOT NULL,
+  nb_Heure_CMinit      VARCHAR(255),
+  nb_Heure_CMApp       VARCHAR(255),
+  nb_Heure_TPinit      VARCHAR(255),
+  nb_Heure_TPApp       VARCHAR(255),
+  nb_Heure_TDInit      VARCHAR(255),
+  nb_Heure_TDApp       VARCHAR(255),
+  nb_Heure_Autonominit VARCHAR(255),
+  nb_Heure_Autonom_App VARCHAR(255)
 );
 
+CREATE TABLE Niveau (
+  PRIMARY KEY (id_Niv),
+  id_Niv        INT AUTO_INCREMENT NOT NULL,
+  nom_Niv       VARCHAR(255),
+  code_Dpt      INT NOT NULL
+);
+
+CREATE TABLE Parcours (
+  PRIMARY KEY (id_Parc),
+  id_Parc  INT AUTO_INCREMENT NOT NULL,
+  nom_Parc VARCHAR(255)
+);
+
+CREATE TABLE Semestre (
+  PRIMARY KEY (id_Sem),
+  id_Sem  INT AUTO_INCREMENT NOT NULL,
+  nom_Sem VARCHAR(255)
+);
+
+CREATE TABLE Contenir (
+  PRIMARY KEY (id_Niv, id_Dep),
+  id_Niv INT NOT NULL,
+  id_Dep INT NOT NULL
+);
+
+ALTER TABLE Appartenir ADD FOREIGN KEY (id_Niv) REFERENCES Niveau (id_Niv);
+ALTER TABLE Appartenir ADD FOREIGN KEY (id_Sem) REFERENCES Semestre (id_Sem);
+ALTER TABLE Appartenir ADD FOREIGN KEY (id_Parc) REFERENCES Parcours (id_Parc);
+
+ALTER TABLE Cours ADD FOREIGN KEY (id_Nb_HRsrc) REFERENCES Nb_Heure_Resrc (id_Nb_HRsrc);
+
+ALTER TABLE Departement ADD FOREIGN KEY (id_Info_Dep) REFERENCES Informations_Dep (id_Info_Dep);
+
+ALTER TABLE Enseigner ADD FOREIGN KEY (code_CNU) REFERENCES Discipline (code_CNU);
+ALTER TABLE Enseigner ADD FOREIGN KEY (Code_PN) REFERENCES Cours (Code_PN);
+
+ALTER TABLE Informations_Niv ADD FOREIGN KEY (id_Niv) REFERENCES Niveau (id_Niv);
+
+ALTER TABLE Niveau ADD FOREIGN KEY (code_Dpt) REFERENCES Departement (code_Dpt);
+
+ALTER TABLE Contenir ADD FOREIGN KEY (id_Niv) REFERENCES Niveau (id_Niv);
+ALTER TABLE Contenir ADD FOREIGN KEY (id_Dep) REFERENCES Departement (code_Dpt);
