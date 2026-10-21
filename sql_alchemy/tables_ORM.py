@@ -12,7 +12,6 @@ enseigner = Table(
     Column("Dicipline", ForeignKey("DICIPLINE.codeCNU"))
 )
 
-
 class Departement(Base):
     __tablename__ = "DEPARTEMENT"
 
