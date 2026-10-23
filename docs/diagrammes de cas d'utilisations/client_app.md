@@ -1,4 +1,5 @@
 ```
+
 @startuml
 left to right direction
 
@@ -22,6 +23,12 @@ rectangle "Application Form@Cost'O" {
     usecase "Choisir un niveau" as chooseLvlConsult
     usecase "Choisir un parcours" as chooseParcConsult
     usecase "Rechercher avec les\ndonnées sélectionnées" as searchConsult
+    usecase "Envoie sur la page\n"/consultation/search/"\navec les données de\nla recherche" as gotoConsultationSearch
+    usecase "Appuie sur le bouton\n"modifier" à côté d'une\nressource ou compétence" as searchBtnEdit
+    usecase "Modifie les données de\nla ressource / compétence" as searchBtnEditModify
+    usecase "Envoies les modifications\nau serveur et\nmodifie l'affichage" as searchBtnEditSendServer
+    usecase "Appuie sur le bouton\n"supprimer" à côté d'une ressource" as searchBtnDelete
+    usecase "Supprime la ressource\ndans la base de données\net met à jour l'affichage" as searchBtnDeleteSendServer
     
     usecase "Aller sur la page\n"/m3c/"" as gotoM3c
     usecase "Télécharger un template de M3C" as m3cTemplate
@@ -53,20 +60,11 @@ rectangle "Application Form@Cost'O" {
     usecase "Ajouter une remarque" as addM3cRessourceRemarque
     usecase "Ajouter une compétence" as addM3cCompetence
     usecase "Définir les coefficients\nECTS des compétences" as addM3cCompetenceECTS
-    usecase "Ajouter les données au serveur" as addM3cSendToServer
-    
-    usecase "Aller sur la page\n"/m3c/delete/"" as gotoM3cDelete
-    usecase "Choisir la ressource à supprimer" as m3cDeleteRes
-    usecase "Supprimer dans la\nbase de données" as m3cDeleteResInBD
-    
-    usecase "Aller sur la page "/m3c/edit/"" as gotoM3cEdit
-    usecase "Choisir la ressource\nou compétence à modifier" as m3cEditChoose
-    usecase "Modifier les données" as m3cEditModifyData
-    usecase "Sauvegarder les données\ndans la base de données" as m3cEditSaveData
+    usecase "Ajouter les données\nau serveur" as addM3cSendToServer
     
     usecase "Aller sur la page\n"/m3c/upload/"" as gotoM3cUpload
     usecase "Choisir un fichier" as m3cUploadChooseFile
-    usecase "Envoyer le fichier au serveur" as m3cUploadSendFile
+    usecase "Envoyer le fichier\nau serveur" as m3cUploadSendFile
 }
 
 u -down-> gotoConnex
@@ -92,6 +90,14 @@ chooseLvlConsult .up.> searchConsult: extends
 chooseParcConsult .right.> searchConsult: extends
 searchConsult .down.> gotoConsult: extends
 searchConsult --> s
+searchConsult .right.> gotoConsultationSearch: include
+searchBtnEdit .up.> gotoConsultationSearch : extends
+searchBtnEdit .down.> searchBtnEditModify: include
+searchBtnEditModify .down.> searchBtnEditSendServer: include
+searchBtnEditSendServer --> s
+searchBtnDelete .up.> gotoConsultationSearch: extends
+searchBtnDelete .down.> searchBtnDeleteSendServer: include
+searchBtnDeleteSendServer --> s
 
 gotoM3c .up.> gotoConnex: extends
 m3cTemplate .up.> gotoM3c: extends
@@ -128,17 +134,6 @@ addM3cCompetence .down.> addM3cCompetenceECTS: incldue
 addM3cCompetence ..> addM3cNature: include
 addM3cSendToServer .down.> createNewM3c: extends
 addM3cSendToServer -right-> s
-
-gotoM3cDelete .down.> gotoConnex: extends \n{si l'utilisateur\na un token valide}
-m3cDeleteRes .right.> gotoM3cDelete: extends
-m3cDeleteRes .left.> m3cDeleteResInBD : include
-m3cDeleteResInBD --> s
-
-gotoM3cEdit .down.> gotoConnex: extends \n{si l'utilisateur\na un token valide}
-m3cEditChoose .right.> gotoM3cEdit: extends
-m3cEditChoose .left.> m3cEditModifyData: include
-m3cEditModifyData ..> m3cEditSaveData: include
-m3cEditSaveData --> s
 
 gotoM3cUpload .down.> gotoConnex: extends \n{si l'utilisateur\na un token valide}
 m3cUploadChooseFile .right.> gotoM3cUpload: extends
