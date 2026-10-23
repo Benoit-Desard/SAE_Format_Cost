@@ -1,5 +1,4 @@
-
-```plantuml
+```
 @startuml
 left to right direction
 
@@ -55,17 +54,30 @@ rectangle "Application Form@Cost'O" {
     usecase "Ajouter une compétence" as addM3cCompetence
     usecase "Définir les coefficients\nECTS des compétences" as addM3cCompetenceECTS
     usecase "Ajouter les données au serveur" as addM3cSendToServer
+    
+    usecase "Aller sur la page\n"/m3c/delete/"" as gotoM3cDelete
+    usecase "Choisir la ressource à supprimer" as m3cDeleteRes
+    usecase "Supprimer dans la\nbase de données" as m3cDeleteResInBD
+    
+    usecase "Aller sur la page "/m3c/edit/"" as gotoM3cEdit
+    usecase "Choisir la ressource\nou compétence à modifier" as m3cEditChoose
+    usecase "Modifier les données" as m3cEditModifyData
+    usecase "Sauvegarder les données\ndans la base de données" as m3cEditSaveData
+    
+    usecase "Aller sur la page\n"/m3c/upload/"" as gotoM3cUpload
+    usecase "Choisir un fichier" as m3cUploadChooseFile
+    usecase "Envoyer le fichier au serveur" as m3cUploadSendFile
 }
 
 u -down-> gotoConnex
 login .right.> gotoConnex: extends \n {si l'utilisateur\nn'est pas connecté}
 login .down.> verifLogin: include
 verifLogin -down-> s
-verifLogin .up.> loginToken: include
+verifLogin .down.> loginToken: include
 loginToken .down.> saveLoginToken: include
 saveLoginToken -down-> s
 logout .up.> gotoConnex: extends \n {si l'utilisateur\n est connecté}
-logout .left.> deleteLoginToken: include\n
+logout .down.> deleteLoginToken: include\n
 deleteLoginToken --> s
 
 gotoConsult .up.> gotoConnex: extends \n{si l'utilisateur\na un token valide}
@@ -116,6 +128,22 @@ addM3cCompetence .down.> addM3cCompetenceECTS: incldue
 addM3cCompetence ..> addM3cNature: include
 addM3cSendToServer .down.> createNewM3c: extends
 addM3cSendToServer -right-> s
+
+gotoM3cDelete .down.> gotoConnex: extends \n{si l'utilisateur\na un token valide}
+m3cDeleteRes .right.> gotoM3cDelete: extends
+m3cDeleteRes .left.> m3cDeleteResInBD : include
+m3cDeleteResInBD --> s
+
+gotoM3cEdit .down.> gotoConnex: extends \n{si l'utilisateur\na un token valide}
+m3cEditChoose .right.> gotoM3cEdit: extends
+m3cEditChoose .left.> m3cEditModifyData: include
+m3cEditModifyData ..> m3cEditSaveData: include
+m3cEditSaveData --> s
+
+gotoM3cUpload .down.> gotoConnex: extends \n{si l'utilisateur\na un token valide}
+m3cUploadChooseFile .right.> gotoM3cUpload: extends
+m3cUploadChooseFile .left.> m3cUploadSendFile: include
+m3cUploadSendFile --> s
 
 @enduml
 ```
