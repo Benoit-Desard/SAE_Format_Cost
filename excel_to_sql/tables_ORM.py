@@ -22,12 +22,22 @@ class Appartenir(Base):
     parcours: Mapped["Parcours"] = relationship(back_populates="appartenances")
     semestre: Mapped["Semestre"] = relationship(back_populates="appartenances")
     niveau: Mapped["Niveau"] = relationship(back_populates="appartenances")
+    cours: Mapped["Cours"] = relationship(back_populates="appartenances")
 
 
 class Cours(Base):
     __tablename__ = "Cours"
 
     code_pn: Mapped[int] = mapped_column("Code_PN", Integer, primary_key=True)
+    id_parc: Mapped[int] = mapped_column(
+        "id_Parc", Integer, ForeignKey("Appartenir.id_Parc"), primary_key=True
+    )
+    id_sem: Mapped[int] = mapped_column(
+        "id_Sem", Integer, ForeignKey("Appartenir.id_Sem"), primary_key=True
+    )
+    id_niv: Mapped[int] = mapped_column(
+        "id_Niv", Integer, ForeignKey("Appartenir.id_Niv"), primary_key=True
+    )
     mutualite: Mapped[str | None] = mapped_column("Mutualite", String(255))
     intitule: Mapped[str | None] = mapped_column("Intitule", String(255))
     nb_group_cm: Mapped[str | None] = mapped_column("nb_Group_CM", String(255))
@@ -44,6 +54,7 @@ class Cours(Base):
     disciplines: Mapped[list["Enseigner"]] = relationship(
         back_populates="cours", cascade="all, delete-orphan"
     )
+    appartenances: Mapped["Appartenir"] = relationship(back_populates="cours")
 
 class Discipline(Base):
     __tablename__ = "Discipline"
@@ -136,9 +147,6 @@ class Niveau(Base):
 
     id_niv: Mapped[int] = mapped_column("id_Niv", Integer, primary_key=True)
     nom_niv: Mapped[str | None] = mapped_column("nom_Niv", String(42))
-    code_dpt: Mapped[int] = mapped_column(
-        "code_Dpt", Integer, ForeignKey("Departement.code_Dpt")
-    )
 
     informations: Mapped[list["InformationsNiv"]] = relationship(
         back_populates="niveau"
