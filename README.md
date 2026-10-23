@@ -28,6 +28,10 @@ D'autre part, à titre individuel, nous vous demandons de rendre compte de votre
     ```bash
     virtualenv -p python3 venv
     ```
+    ou
+    ```bash
+    python3 -m venv venv
+    ```
 
 2. Activer l'environnement virtuel :
 
@@ -46,3 +50,15 @@ D'autre part, à titre individuel, nous vous demandons de rendre compte de votre
     ```bash
     pip freeze > requirements.txt
     ```
+
+## Lancement du projet
+
+1. Lancer le serveur Flask :
+
+    ```bash
+    cd src && flask run
+    ```
+
+2. Aller sur la page de consultation (la seule fonctionnelle pour l'instant)
+
+    Aller dans un navigateur et rentrer l'addresse `http://127.0.0.1:5000/consultation/`
