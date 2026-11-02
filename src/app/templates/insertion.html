@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styleInsertion.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styleHeader.css') }}">
+{% endblock %}
+{% block main %}
+    <section class="insertion-page">
+        <h1>Insertion</h1>
+        <div class="carte-chargement">
+            <label class="zone-depot" for="fichier">
+                <span class="icone-plus">+</span>
+                <span>Drag and drop</span>
+            </label>
+            <input id="fichier" type="file" class="input-fichier" multiple>
+            <div class="fichiers-selectionnes" id="fichiersSelectionnes" hidden>
+            </div>
+            <button class="bouton-valider" id="validerBtn" type="button">Valider</button>
+        </div>
+        <a class="bouton-template" href="{{ url_for('download_template') }}">
+            Télécharger le template de<br> formalisation Excel
+        </a>
+    </section>
+    <script src="{{ url_for('static', filename='scripts/insertion.js') }}"></script>
+{% endblock %}

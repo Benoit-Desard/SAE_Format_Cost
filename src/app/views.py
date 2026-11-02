@@ -1,5 +1,7 @@
 from .app import app
-from flask import render_template
+from pathlib import Path
+
+from flask import render_template, send_file
 
 from sql import tables_ORM
 from sql import interactBD as i
@@ -7,6 +9,19 @@ from sql import interactBD as i
 @app.route('/')
 def home():
     return render_template("base.html", title = "Form@Cost'O")
+
+@app.route('/insertion/')
+def insertion():
+    return render_template("insertion.html")
+
+@app.route('/insertion/template/')
+def download_template():
+    template_path = Path(__file__).resolve().parents[2] / "Datas" / "fichier_template.xlsx"
+    return send_file(
+        template_path,
+        as_attachment=True,
+        download_name="fichier_template.xlsx",
+    )
 
 # #? exemple
 # lst_dep = [models.Departement(-1, "")]
