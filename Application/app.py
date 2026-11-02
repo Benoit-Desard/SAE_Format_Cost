@@ -2,8 +2,8 @@ from flask import Flask
 
 app = Flask(__name__)
 
-@app.route("/connextion")
-def connextion():
+@app.route("/connexion")
+def connexion():
     return None
 
 @app.route("/home")
