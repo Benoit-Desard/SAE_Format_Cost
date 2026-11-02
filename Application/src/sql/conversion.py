@@ -1,6 +1,6 @@
 import os
 import re
-import interactBD
+import Application.src.sql.interactBD as interactBD
 import pandas as pd
 from getpass import getpass
 

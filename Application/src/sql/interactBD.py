@@ -6,8 +6,8 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from sql import tables_ORM
-from sql.tables_ORM import (
+from Application.src.sql import tables_ORM
+from Application.src.sql.tables_ORM import (
     Appartenir,
     Cours,
     Departement,
