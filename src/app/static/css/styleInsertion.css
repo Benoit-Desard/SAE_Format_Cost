@@ -1,10 +1,39 @@
-.insertion-page {
+main {
     min-height: calc(100vh - 130px);
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 24px 12px;
     box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+}
+
+.insertion-layout {
+    flex: 1;
+    flex-grow: 1;
+    width: min(70vw, 100%);
+    display: grid;
+    grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+    align-items: start;
+}
+
+.zone-insertion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-24px);
+    border-radius: 15px;
+    background-color: #dfdedf;
+    padding: 24px 12px;
+    margin-right: 24px;
+}
+
+.informations-import {
+    min-width: 0;
+    padding-top: 8px;
 }
 
 .carte-chargement {
@@ -24,6 +53,51 @@
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(2.4rem, 10vw, 3rem);
     line-height: 1;
+}
+
+.message-insertion {
+    margin: 0 0 16px;
+    color: #8b0565;
+    font-weight: bold;
+    text-align: center;
+}
+
+.resultats-insertion {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.resultats-insertion p {
+    margin: 6px 0;
+    padding: 8px 12px;
+    border-radius: 12px;
+    color: #000;
+}
+
+.resultat-valide {
+    background-color: #b4ff96;
+}
+
+.resultat-invalide {
+    background-color: #ff7070;
+}
+
+.progression-import {
+    width: 100%;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.progression-import progress {
+    width: min(500px, 100%);
+    height: 22px;
+    accent-color: #a3ff75;
+}
+
+.progression-import span {
+    display: block;
+    margin-top: 4px;
+    font-weight: bold;
 }
 
 .zone-depot {
@@ -116,4 +190,21 @@
     padding: 8px 18px;
     font-weight: normal;
     line-height: 1.25;
+}
+
+@media (max-width: 760px) {
+    .insertion-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .zone-insertion {
+        transform: none;
+    }
+
+    .informations-import {
+        width: min(700px, 90vw);
+    }
 }

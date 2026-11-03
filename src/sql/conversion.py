@@ -1,6 +1,12 @@
 import os
 import re
-import interactBD
+import sys
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from sql import interactBD
 import pandas as pd
 from getpass import getpass
 
@@ -82,7 +88,6 @@ def recuperer_titre_feuille(chemin_fichier, nom_onglet, lignes_a_recuperer=6):
         df = pd.read_excel(chemin_fichier, sheet_name=nom_onglet, header=None)
         premieres_lignes = df.iloc[0:lignes_a_recuperer]
         
-        # Récupération de toutes les valeurs textuelles non vides des premières lignes
         tous_textes = []
         for _, ligne in premieres_lignes.iterrows():
             for val in ligne.dropna():
@@ -159,7 +164,6 @@ def recuperer_tab_central_sql(chemin_fichier, nom_onglet, en_tete=[6, 7]):
                     for col in colonnes_session
                 )
                 valeurs.append(ligne[colonne_remarque])
-                print(" ".join(str(valeur) for valeur in valeurs))
         return valeurs
 
     except Exception as e:
@@ -184,7 +188,6 @@ def recuperer_tabl_compet_sql(chemin_fichier, nom_onglet, en_tete=[6, 7]):
         
         for _, ligne in df.iterrows():
             if pd.isna(ligne[colonne_pn]) and (ligne[colonne_nature] == "COMP" or ligne[colonne_nature] == "UE"):
-                print(ligne[colonne_apogee], ligne[colonne_intitules], ligne[colonne_nature], ligne[colonne_participe], ligne[colonne_ects])
                 return [ligne[colonne_apogee], ligne[colonne_intitules], ligne[colonne_nature], ligne[colonne_participe], ligne[colonne_ects]]
 
     except Exception as e:
@@ -224,34 +227,10 @@ def recuperer_tab_total_heure(chemin_fichier, nom_onglet, en_tete=[6, 7]):
                     for col in colonne_autonomie
                 )
                 valeurs.append(ligne[colonne_total])
-                print(" ".join(str(valeur) for valeur in valeurs))
                 return valeurs
 
     except Exception as e:
         print(f"Erreur lors de la récupération du total des heures : {e}")
-        return None
-
-def recuperer_tab_condition_validation(chemin_fichier, nom_onglet, en_tete=[6, 7]):
-    try:
-        df = refactorisation_en_tete(chemin_fichier, nom_onglet, en_tete)
-        if df is None:
-            return None
-
-        colonne_apogee = recherche_nom_col(df, "Apogée")
-        colonne_pn = recherche_colonne_pn(df)
-        colonne_intitules = recherche_nom_col(df, "Intitulés")
-        colonne_nature = recherche_nom_col(df, "Nature")
-
-        for _, ligne in df.iterrows():
-            if pd.isna(ligne[colonne_pn]) and pd.isna(ligne[colonne_apogee]) and pd.notna(ligne[colonne_intitules]) and "SEMESTRE" not in str(ligne[colonne_intitules]):
-                if pd.isna(ligne[colonne_nature]):
-                    print(ligne[colonne_intitules])
-                    return [ligne[colonne_intitules]]
-                else:
-                    print(ligne[colonne_intitules], ligne[colonne_nature])
-                    return [ligne[colonne_intitules], ligne[colonne_nature]]
-    except Exception as e:
-        print(f"Erreur lors de la récupération de la condition de validation : {e}")
         return None
 
 def insertion_informations_dep(base, tous_textes):
@@ -261,18 +240,14 @@ def insertion_informations_dep(base, tous_textes):
         if match:
             annee_univ = match.group().replace(" ", "")
             break
-    # 2. Recherche du Conseil de Gestion (recherche de la date ou du mot "Conseil")
-    conseil_g = "Indéfinie"  # Valeur par défaut fréquente
+    conseil_g = "Indéfinie"
     for texte in tous_textes:
         if "conseil" in texte.casefold():
-            # On nettoie si le texte contient "Conseil de gestion du..." ou un préfixe
             partie = texte
             if ":" in partie:
                 partie = partie.split(":", 1)[-1].strip()
-            # On retire la mention "Parcours" si elle est collée sur la même ligne
             if "Parcours" in partie:
                 partie = partie.split("Parcours")[0].strip()
-            # Nettoyage des chiffres parasites en début (ex: "130 avril" -> "30 avril")
             partie = re.sub(r"^\d(\d{2}\s)", r"\1", partie)
             if len(partie) > 3:
                 conseil_g = partie
@@ -286,9 +261,7 @@ def insertion_informations_dep(base, tous_textes):
             elif ":" in partie:
                 partie = partie.split(":", 1)[-1].strip()
             
-            # Si la ligne contient des infos de parcours avec, on garde l'info utile qui suit "CFVU du" ou après le ":"
             if len(partie) > 2:
-                # Nettoyage d'éventuels caractères parasites de début
                 cfvu = partie.lstrip(": ").strip()
             cfvu = re.sub(r"^(\d)(\d{2})\b", r"\2", cfvu)
             break
@@ -302,7 +275,6 @@ def insertion_informations_dep(base, tous_textes):
 def insertion_dep(base, tous_textes, id_info_dep, nom_fichier=""):
     nom_dep = "Indéfinie"
     
-    # 1. Recherche intelligente dans les textes extraits
     for texte in tous_textes:
         if "BUT" in texte.upper():
             for dept_possible in ["Chimie", "GEA", "Informatique", "QLIO", "INFO"]:
@@ -409,13 +381,12 @@ def insertion_cours(base, chemin_fichier, feuille):
     col_intitules = recherche_nom_col(df, "Intitulés")
     col_mutualise = recherche_nom_col(df, "Mutualisé")
     col_remarque = recherche_nom_col(df, "Remarques")
-    col_cnu = recherche_nom_col(df, "CNU") # Recherche de la colonne CNU
+    col_cnu = recherche_nom_col(df, "CNU")
     
     cols_cm = recherche_noms_col(df, "CM")
     cols_td = recherche_noms_col(df, "TD")
     cols_tp = recherche_noms_col(df, "TP")
     cols_autonomie = recherche_noms_col(df, "Autonom")
-    cols_total = recherche_noms_col(df, "Total")
 
     for _, ligne in df.iterrows():
         if not pd.isna(ligne[col_pn]):
@@ -463,75 +434,118 @@ def insertion_cours(base, chemin_fichier, feuille):
                             continue
 
 def recup_insert_tabs(base, fichier, feuille):
-    """
-    Teste la récupération des tableaux sur un fichier Excel.
-    """
-    if os.path.exists(fichier):
+    """Valide puis insère une feuille dans une transaction dédiée."""
+    resultat = {"fichier": fichier, "feuille": feuille, "valide": False}
 
-        print("\n--- Récupération du titre de la feuille ---")
-        titre = recuperer_titre_feuille(
-            chemin_fichier=fichier,
-            nom_onglet=feuille
-        )
-        print("\n--- Récupération du tableau central de la feuille ---")
-        tab_central = recuperer_tab_central_sql(
-            chemin_fichier=fichier,
-            nom_onglet=feuille
-        )
-        print("\n--- Récupération du tableau complétences de la feuille ---")
-        tab_completence = recuperer_tabl_compet_sql(
-            chemin_fichier=fichier  ,
-            nom_onglet=feuille
-        )
-        print("\n--- Récupération des conditions de validation de la feuille ---")
-        tab_condition = recuperer_tab_condition_validation(
-            chemin_fichier=fichier,
-            nom_onglet=feuille
-        )
-        print("\n--- Récupération du total des heures de la feuille ---")
-        tab_total = recuperer_tab_total_heure(
-            chemin_fichier=fichier,
-            nom_onglet=feuille
-        )
+    if not os.path.exists(fichier):
+        resultat["message"] = "Fichier non trouvé."
+        print(f"{feuille} : {resultat['message']}")
+        return resultat
 
-        if titre == None:
-            print("Erreur lors de la récupération du titre de la feuille.")
-            return
-        if tab_central == None:
-            print("Erreur lors de la récupération du tableau central.")
-            return
-        if tab_completence == None:
-            print("Erreur lors de la récupération du tableau complétences.")
-            return
-        if tab_total == None:
-            print("Erreur lors de la récupération du total des heures.")
-            return
-        if tab_condition == None:
-            print("Erreur lors de la récupération des conditions de validation.")
-            return
-        
+    print(f"\n--- Validation de la feuille : {feuille} ---")
+    titre = recuperer_titre_feuille(fichier, feuille)
+    tab_central = recuperer_tab_central_sql(fichier, feuille)
+    tab_competence = recuperer_tabl_compet_sql(fichier, feuille)
+    tab_total = recuperer_tab_total_heure(fichier, feuille)
+
+    elements_invalides = []
+    for nom, valeur in (("titre", titre),("tableau central", tab_central),("tableau compétences", tab_competence),("total des heures", tab_total),):
+        if valeur is None:
+            elements_invalides.append(nom)
+
+    if elements_invalides:
+        resultat["message"] = (
+            "Éléments invalides : " + ", ".join(elements_invalides) + "."
+        )
+        base.session.rollback()
+        print(f"{feuille} : {resultat['message']}")
+        return resultat
+
+    try:
+        print(f"--- Insertion de la feuille : {feuille} ---")
         id_inf_dep = insertion_informations_dep(base, titre)
         id_dep = insertion_dep(base, titre, id_inf_dep, nom_fichier=fichier)
         id_niv = insertion_niveau(base, titre, code_dpt=id_dep.code_dpt)
         insertion_contenir(base, id_niv.id_niv, id_dep.code_dpt)
-        id_inf_niv = insertion_informations_niv(base, titre, id_niv.id_niv)
+        insertion_informations_niv(base, titre, id_niv.id_niv)
         id_sem = insertion_semestre(base, titre)
         id_parc = insertion_parcours(base, titre)
         insertion_appartenir(base, id_parc.id_parc, id_sem.id_sem, id_niv.id_niv)
-        insertion_cours(base, chemin_fichier, feuille)
+        insertion_cours(base, fichier, feuille)
+        base.session.commit()
+    except Exception as erreur:
+        base.session.rollback()
+        resultat["message"] = f"Erreur pendant l'insertion : {erreur}"
+        print(f"{feuille} : {resultat['message']}")
+        return resultat
 
-    else:
-        print("Fichier non trouvé.")
+    resultat.update(
+        valide=True,
+        message="Feuille validée et enregistrée en base.",
+    )
+    print(f"{feuille} : {resultat['message']}")
+    return resultat
 
-user = input("Entrez votre nom d'utilisateur : ")
-mdp = getpass("Entrez votre mot de passe : ")
-nom_db = input("Entrez le nom de la base de données : ")
-input_file = input("Entrez le chemin des fichiers Excel : ")
-base = interactBD.InteractBD(user, mdp, nom_db)
-for fichier in os.listdir(input_file):
-    if fichier.endswith('.xlsx'):
-        chemin_fichier = os.path.join(input_file, fichier)
-        print(f"\n--- Traitement du fichier : {fichier} ---")
-        for feuille in pd.ExcelFile(chemin_fichier).sheet_names:
-            print(f"\n--- Traitement de la feuille : {feuille} ---")
-            recup_insert_tabs(base, chemin_fichier, feuille)
+
+def traiter_fichiers(base, dossier):
+    """Traite chaque fichier puis chaque feuille et retourne tous les résultats."""
+    resultats = []
+    extensions_excel = (".xlsx", ".xls", ".xlsm")
+
+    for nom_fichier in sorted(os.listdir(dossier)):
+        if not nom_fichier.lower().endswith(extensions_excel):
+            continue
+
+        chemin_fichier = os.path.join(dossier, nom_fichier)
+        print(f"\n--- Traitement du fichier : {nom_fichier} ---")
+        try:
+            feuilles = pd.ExcelFile(chemin_fichier).sheet_names
+        except Exception as erreur:
+            resultats.append({
+                "fichier": nom_fichier,
+                "feuille": None,
+                "valide": False,
+                "message": f"Fichier Excel illisible : {erreur}",
+            })
+            continue
+
+        resultats.extend(traiter_fichier(base, chemin_fichier, feuilles))
+
+    return resultats
+
+
+def traiter_fichier(base, chemin_fichier, feuilles=None, progression=None):
+    """Traite uniquement le fichier fourni et chacune de ses feuilles."""
+    nom_fichier = os.path.basename(chemin_fichier)
+    if feuilles is None:
+        try:
+            feuilles = pd.ExcelFile(chemin_fichier).sheet_names
+        except Exception as erreur:
+            return [{
+                "fichier": nom_fichier,
+                "feuille": None,
+                "valide": False,
+                "message": f"Fichier Excel illisible : {erreur}",
+            }]
+
+    resultats = []
+    nombre_feuilles = len(feuilles)
+    for index, feuille in enumerate(feuilles, start=1):
+        resultat = recup_insert_tabs(base, chemin_fichier, feuille)
+        resultat["fichier"] = nom_fichier
+        resultats.append(resultat)
+        if progression is not None:
+            progression(index, nombre_feuilles, nom_fichier, feuille, resultat)
+    return resultats
+
+
+if __name__ == "__main__":
+    user = input("Entrez votre nom d'utilisateur : ")
+    mdp = getpass("Entrez votre mot de passe : ")
+    nom_db = input("Entrez le nom de la base de données : ")
+    input_file = input("Entrez le chemin des fichiers Excel : ")
+    base = interactBD.InteractBD(user, mdp, nom_db)
+    try:
+        traiter_fichiers(base, input_file)
+    finally:
+        base.close()

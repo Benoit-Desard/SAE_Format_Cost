@@ -61,7 +61,7 @@ header nav a {
     border-radius: 15px;
 }
 
-header nav li:first-child a {
+header nav a.active {
     background-color: #b06799ad;
 }
 

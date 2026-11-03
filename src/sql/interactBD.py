@@ -3,7 +3,6 @@ from typing import Any, TypeVar
 import sqlalchemy
 from sqlalchemy import select
 from sqlalchemy.engine import Engine
-from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from sql import tables_ORM
@@ -34,7 +33,7 @@ class InteractBD:
     @staticmethod
     def __get_engine(user: str, password: str, database: str) -> Engine:
         return sqlalchemy.create_engine(
-            f"mysql://{user}:{password}@servinfo-maria/{database}"
+            f"mysql+pymysql://{user}:{password}@servinfo-maria/{database}"
         )
 
     def get_all(self, table: type[Model]) -> list[Model]:
@@ -83,14 +82,10 @@ class InteractBD:
 
     def insert(self, table: type[Model], **values: Any) -> Model:
         instance = table(**values)
-        try:
-            self.session.add(instance)
-            self.session.commit()
-            self.session.refresh(instance)
-            return instance
-        except SQLAlchemyError:
-            self.session.rollback()
-            raise
+        self.session.add(instance)
+        self.session.flush()
+        self.session.refresh(instance)
+        return instance
 
     def insert_appartenir(
         self, id_parc: int, id_sem: int, id_niv: int
