@@ -14,8 +14,8 @@
                 <h1> Form@Cost’O</h1>
                 <nav>
                     <ul>
-                        <li><a href="../Consultation/templates/consultation.html">Consulter</a></li>
-                        <li><a href="../Insertion/templates/insertion.html">Insérer</a></li>
+                        <li><a class="{{ 'active' if request.endpoint == 'consultation' else '' }}" href="{{ url_for('consultation') }}">Consulter</a></li>
+                        <li><a class="{{ 'active' if request.endpoint == 'insertion' else '' }}" href="{{ url_for('insertion') }}">Insérer</a></li>
                         <li><a href="../Analyse/templates/analyse.html">Analyser</a></li>
                         <li><a href="">Se déconnecter</a></li>
                     </ul>
