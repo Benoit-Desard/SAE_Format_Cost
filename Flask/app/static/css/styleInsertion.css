@@ -6,9 +6,6 @@ main {
     min-height: calc(100vh - 130px);
     box-sizing: border-box;
     padding: 48px 24px 64px;
-    background:
-        radial-gradient(circle at 8% 12%, rgba(176, 103, 153, 0.12), transparent 28%),
-        #faf8fa;
 }
 
 main > h1 {
