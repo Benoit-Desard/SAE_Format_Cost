@@ -9,12 +9,12 @@
                 <form id="formulaireImport" class="carte-chargement" action="{{ url_for('insertion.upload_files') }}" method="post" enctype="multipart/form-data">
                     <label class="zone-depot" for="fichier">
                         <span class="icone-plus">+</span>
-                        <span>Drag and drop</span>
+                        <span>Glissez-déposez vos fichiers ici</span>
                     </label>
                     <input id="fichier" name="files" type="file" class="input-fichier" accept=".xls,.xlsx,.xlsm" multiple>
                     <div class="fichiers-selectionnes" id="fichiersSelectionnes" hidden>
                     </div>
-                    <button class="bouton-valider" id="validerBtn" type="submit">Valider</button>
+                    <button class="bouton-valider" id="validerBtn" type="submit">Importer</button>
                 </form>
                 <a class="bouton-template" href="{{ url_for('insertion.download_template') }}">
                     Télécharger le template de<br> formalisation Excel
