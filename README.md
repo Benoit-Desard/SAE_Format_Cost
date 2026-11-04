@@ -1,4 +1,4 @@
-# Form-Cost-O
+# Form@Cost'O
 
 Membres du groupe : Irvine YANG, Benoit DESARD, Esus CROUET, Evan FEVRIER, Yuki MARTIN
 
@@ -23,40 +23,89 @@ D'autre part, à titre individuel, nous vous demandons de rendre compte de votre
 
 ## Initialisation du projet
 
-1. Créer l'environnement virtuel :
+Créer l'environnement virtuel
 
-    ```bash
-    virtualenv -p python3 venv
-    ```
-    ou
-    ```bash
-    python3 -m venv venv
-    ```
+```bash
+virtualenv -p python3 venv
+```
+ou
+```bash
+python3 -m venv venv
+```
 
-2. Activer l'environnement virtuel :
+Activer l'environnement virtuel
 
-    ```bash
-    source venv/bin/activate
-    ```
+```bash
+source venv/bin/activate
+```
 
-3. Installer les dépendances :
+Installer les dépendances nécessaires
 
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-4. Exporter les requirements dans un fichier requirements.txt :
-
-    ```bash
-    pip freeze > requirements.txt
-    ```
+```bash
+pip install -r requirements.txt
+```
 
 ## Lancement du projet
 
-1. Lancer le serveur Flask :
+Lancer le serveur Flask
 
-    ```bash
-    cd Flask && flask run
-    ```
+```bash
+cd Flask && flask run
+```
 
-2. Aller dans un navigateur et rentrer l'addresse `http://127.0.0.1:5000/` pour accéder à l'application.
+Le projet est ensuite accessible à l'adresse suivante : [http://127.0.0.1:5000/](http://127.0.0.1:5000/)
+
+## Développement du projet
+
+Mettre à jour le fichier d'installation des dépendances nécessaires
+
+```bash
+pip freeze > requirements.txt
+```
+
+## Tests et couverture de code
+
+Lancer les tests unitaires
+
+```bash
+coverage run -m pytest
+```
+
+Générer un rapport de tests dans le terminal
+```bash
+coverage report -m
+```
+
+Générer ce même rapport au format HTML
+```bash
+coverage html
+```
+
+La couverture de code est ensuite accessible depuis le fichier `htmlcov/index.html`.
+
+## Pages disponibles
+
+Navigation générale
+
+- [Consultation des données](http://127.0.0.1:5000/consultation)
+- [Insertion des données](http://127.0.0.1:5000/insertion)
+- [Calcul des coûts](http://127.0.0.1:5000/analyse)
+
+Authentification
+
+- [Connexion](http://127.0.0.1:5000/login)
+
+### Routes d'action
+
+Ces routes ne correspondent pas à des pages à consulter directement. Elles sont
+appelées par les formulaires de l'application.
+
+Authentification
+
+- [Déconnexion](http://127.0.0.1:5000/logout)
+
+Insertion des données
+
+- [Upload des données](http://127.0.0.1:5000/insertion/upload)
+- [Progression de l'upload](http://127.0.0.1:5000/insertion/progression/<identifiant>)
+- [Téléchargement du template](http://127.0.0.1:5000/insertion/template)

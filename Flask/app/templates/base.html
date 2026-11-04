@@ -18,7 +18,7 @@
                         <li><a class="{{ 'active' if request.endpoint == 'consultation.consultation' else '' }}" href="{{ url_for('consultation.consultation') }}">Consulter</a></li>
                         <li><a class="{{ 'active' if request.endpoint == 'insertion.insertion' else '' }}" href="{{ url_for('insertion.insertion') }}">Insérer</a></li>
                         <li><a class="{{ 'active' if request.endpoint == 'analyse.analyse' else '' }}" href="{{ url_for('analyse.analyse') }}">Analyser</a></li>
-                        <li><a href="{{ url_for('connexion.logout') }}">Se déconnecter</a></li>
+                        <li><a href="{{ url_for('connexion.logout') }}" onclick="return window.confirm('Êtes-vous sûr de vouloir vous déconnecter ?');">Se déconnecter</a></li>
                     </ul>
                 </nav>
             </div>

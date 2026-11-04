@@ -16,16 +16,16 @@
         </header>
         <main class="connexion-page">
             <h1>Connexion</h1>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="connexion-messages" role="alert">
+                        {% for category, message in messages %}
+                            <p class="connexion-message connexion-message-{{ category }}">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
             <div class="connexion-card">
-                {% with messages = get_flashed_messages(with_categories=true) %}
-                    {% if messages %}
-                        <div class="connexion-messages" role="alert">
-                            {% for category, message in messages %}
-                                <p class="connexion-message connexion-message-{{ category }}">{{ message }}</p>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                {% endwith %}
                 <form method="POST" action="{{ url_for('connexion.login') }}" class="connexion-form">
                     <input
                         id="username"
