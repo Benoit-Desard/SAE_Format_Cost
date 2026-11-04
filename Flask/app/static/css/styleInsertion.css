@@ -1,120 +1,103 @@
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Structure générale de la page
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 main {
     min-height: calc(100vh - 130px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 24px 12px;
     box-sizing: border-box;
+    padding: 48px 24px 64px;
+    background:
+        radial-gradient(circle at 8% 12%, rgba(176, 103, 153, 0.12), transparent 28%),
+        #faf8fa;
 }
 
-h1 {
-    text-align: center;
+main > h1 {
+    max-width: 1080px;
+    margin: 0 auto 34px;
+    color: #3a1430;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: -0.03em;
+    text-align: left;
 }
 
 .insertion-layout {
-    flex: 1;
-    flex-grow: 1;
-    width: min(70vw, 100%);
+    width: min(1080px, 100%);
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+    grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
     align-items: start;
+}
+
+.zone-insertion,
+.informations-import {
+    min-width: 0;
 }
 
 .zone-insertion {
     display: flex;
     flex-direction: column;
     align-items: center;
-    transform: translateX(-24px);
-    border-radius: 15px;
-    background-color: #dfdedf;
-    padding: 24px 12px;
-    margin-right: 24px;
+    padding: 18px;
+    border: 1px solid #eadfe7;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 14px 35px rgba(66, 29, 55, 0.09);
 }
 
 .informations-import {
-    min-width: 0;
-    padding-top: 8px;
+    padding-top: 4px;
 }
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Dépôt et sélection des fichiers
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 .carte-chargement {
-    width: min(320px, 90vw);
-    min-height: 365px;
-    background-color: #b06799;
-    border-radius: 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 29px 23px 26px;
+    width: 100%;
+    min-height: 0;
+    padding: 18px;
     box-sizing: border-box;
-}
-
-.insertion-page > h1 {
-    margin: 0 0 27px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2.4rem, 10vw, 3rem);
-    line-height: 1;
-}
-
-.message-insertion {
-    margin: 0 0 16px;
-    color: #8b0565;
-    font-weight: bold;
-    text-align: center;
-}
-
-.resultats-insertion {
-    width: 100%;
-    margin-bottom: 16px;
-}
-
-.resultats-insertion p {
-    margin: 6px 0;
-    padding: 8px 12px;
-    border-radius: 12px;
-    color: #000;
-}
-
-.resultat-valide {
-    background-color: #b4ff96;
-}
-
-.resultat-invalide {
-    background-color: #ff7070;
-}
-
-.progression-import {
-    width: 100%;
-    margin-bottom: 16px;
-    text-align: left;
-}
-
-.progression-import progress {
-    width: min(500px, 100%);
-    height: 22px;
-    accent-color: #a3ff75;
-}
-
-.progression-import span {
-    display: block;
-    margin-top: 4px;
-    font-weight: bold;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #a55289, #b978a6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .zone-depot {
     width: 100%;
-    height: 198px;
-    background-color: #d3d3d3;
+    min-height: 205px;
+    box-sizing: border-box;
+    border: 2px dashed rgba(139, 5, 101, 0.45);
+    border-radius: 14px;
+    background: #f3edf2;
+    color: #3a1430;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 12px;
     cursor: pointer;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.zone-depot:hover,
+.zone-depot:focus-within,
+.zone-depot.zone-active {
+    border-color: #8b0565;
+    background: #ead5e5;
+    transform: translateY(-2px);
+}
+
+.zone-depot.zone-active {
+    transform: scale(1.02);
 }
 
 .icone-plus {
-    font-size: 3rem;
+    color: #8b0565;
+    font-size: 3.2rem;
+    font-weight: 300;
     line-height: 1;
 }
 
@@ -124,23 +107,26 @@ h1 {
 
 .fichiers-selectionnes {
     width: 100%;
-    margin-top: 6px;
+    margin-top: 12px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
 }
 
 .fichier-selectionne {
-    min-height: 34px;
-    padding: 3px 8px 3px 12px;
+    min-height: 36px;
     box-sizing: border-box;
-    background-color: #f0e5ed;
-    border-radius: 20px;
-    font-weight: bold;
+    padding: 4px 8px 4px 12px;
+    border-radius: 10px;
+    background: #f8eef5;
+    color: #3a1430;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    animation: apparition-fichier 0.25s ease-out;
 }
 
 .nom-fichier {
@@ -151,60 +137,312 @@ h1 {
 
 .supprimer-fichier {
     flex: 0 0 auto;
-    padding: 0;
+    padding: 0 4px;
     border: 0;
     background: transparent;
-    color: #ff3838;
+    color: #8b0565;
     cursor: pointer;
-    font-size: 2rem;
-    font-weight: bold;
+    font-size: 1.7rem;
     line-height: 0.8;
 }
 
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Boutons et aide à l'importation
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 .bouton-valider,
 .bouton-template {
-    background-color: #d0b7c9;
     border: 0;
-    border-radius: 24px;
-    font-size: 1.1rem;
-    font-weight: bold;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
     text-align: center;
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
 .bouton-valider {
-    width: 220px;
-    margin-top: 15px;
-    padding: 10px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    background: #ffffff;
+    color: #7d075d;
     cursor: pointer;
 }
 
-.bouton-valider:hover,
+.bouton-valider:hover:not(:disabled),
 .bouton-template:hover {
-    background-color: #c29eb7;
+    background: #f4e4ef;
+    box-shadow: 0 5px 12px rgba(50, 16, 42, 0.12);
+    transform: translateY(-1px);
+}
+
+.bouton-valider:disabled {
+    position: relative;
+    cursor: wait;
+    opacity: 0.7;
 }
 
 .bouton-template {
-    color: #000;
+    margin-top: 18px;
+    padding: 11px 18px;
+    background: #f0e2ec;
+    color: #5b1649;
     text-decoration: none;
-    margin-top: 22px;
-    padding: 8px 18px;
-    font-weight: normal;
-    line-height: 1.25;
+    line-height: 1.3;
 }
 
+.zone-insertion > p {
+    max-width: 330px;
+    margin: 14px 4px 0;
+    color: #6b5b67;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    text-align: center;
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Progression de l'importation
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+.message-insertion {
+    margin: 0 0 18px;
+    padding: 13px 16px;
+    border-left: 4px solid #8b0565;
+    border-radius: 10px;
+    background: #f0e2ec;
+    color: #5b1649;
+    font-weight: 700;
+}
+
+.progression-import {
+    margin-bottom: 20px;
+    padding: 18px 20px;
+    border: 1px solid #e8dce5;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 22px rgba(66, 29, 55, 0.06);
+}
+
+.progression-import p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    margin: 0 0 12px;
+    color: #3a1430;
+    font-weight: 700;
+}
+
+.progression-import progress {
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    accent-color: #79c96a;
+}
+
+.progression-import progress::-webkit-progress-bar {
+    background-color: #eee5eb;
+    border-radius: 999px;
+}
+
+.progression-import progress::-webkit-progress-value {
+    background: linear-gradient(
+        45deg,
+        #79c96a 25%,
+        #8de779 25%,
+        #7be563 50%,
+        #54d53d 50%,
+        #34e215 75%,
+        #2beb00 75%
+    );
+    background-size: 30px 30px;
+    border-radius: 999px;
+    animation: chargement 1s linear infinite;
+}
+
+.progression-import.import-termine progress::-webkit-progress-value {
+    animation: none;
+    background-position: 0 0;
+}
+
+.progression-import.import-termine progress::-moz-progress-bar {
+    animation: none;
+    background-position: 0 0;
+}
+
+.progression-import span {
+    display: block;
+    margin-top: 8px;
+    color: #6b5b67;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Résultats et détails des erreurs
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+.resultats-insertion {
+    width: 100%;
+}
+
+.resultats-insertion > div {
+    margin: 8px 0;
+    padding: 13px 15px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: #263226;
+    font-size: 0.92rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    animation: apparition 0.3s ease-out;
+}
+
+.resultats-insertion .titre-resultat {
+    margin: 0;
+    color: inherit;
+    font-weight: 700;
+}
+
+.details-resultat {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.details-resultat li {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.35fr) minmax(0, 1fr);
+    gap: 8px 14px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.details-resultat strong {
+    color: #7d2420;
+}
+
+.details-resultat span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.resultat-valide {
+    border-color: #a4d897 !important;
+    background: #edf9e9;
+}
+
+.resultat-invalide {
+    border-color: #edaaa6 !important;
+    background: #fff0ef;
+}
+
+.resume-resultats {
+    margin: 0 0 14px;
+    color: #5b1649;
+    font-weight: 700;
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Accessibilité et états de focus
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+button:focus-visible,
+a:focus-visible,
+.zone-depot:focus-within {
+    outline: 3px solid #d59bc2;
+    outline-offset: 3px;
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Animations
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes apparition-fichier {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes chargement {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 30px 0;
+    }
+}
+
+@keyframes rotation {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.bouton-valider:disabled::after {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 8px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    vertical-align: -2px;
+    animation: rotation 0.7s linear infinite;
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Adaptation aux petits écrans
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 @media (max-width: 760px) {
+    main {
+        padding: 32px 16px 48px;
+    }
+
+    main > h1 {
+        margin-bottom: 24px;
+        text-align: center;
+    }
+
     .insertion-layout {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 24px;
+        gap: 28px;
     }
 
-    .zone-insertion {
-        transform: none;
-    }
-
+    .zone-insertion,
     .informations-import {
-        width: min(700px, 90vw);
+        width: min(100%, 560px);
+        margin: 0 auto;
+    }
+
+    .details-resultat li {
+        grid-template-columns: 1fr;
+        gap: 3px;
     }
 }
