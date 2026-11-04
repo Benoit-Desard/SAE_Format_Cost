@@ -1,0 +1,116 @@
+.header {
+    display: flex;
+    height: 100px;
+    position: relative;
+}
+
+.header-logo {
+    width: 200px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.header-title-div {
+    flex: 1;
+    background-color: #8b0565;
+    color: white;
+}
+
+.header-title {
+    position: absolute;
+    left: 0;
+    width: 100vw;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+    flex: 1;
+    display: flex;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.connexion-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.connexion-page h1 {
+    font-size: 48px;
+    margin: 0 0 14px;
+}
+
+.connexion-card {
+    width: 360px;
+    max-width: 100%;
+    min-height: 360px;
+    background-color: #ad679b;
+    border-radius: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    box-sizing: border-box;
+}
+
+.connexion-card:has(.connexion-messages) {
+    padding-bottom: 40px;
+}
+
+.connexion-messages {
+    width: 240px;
+    max-width: 100%;
+    margin-bottom: 20px;
+}
+
+.connexion-message {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: #f8d7da;
+    color: #842029;
+    text-align: center;
+}
+
+.connexion-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 240px;
+    max-width: 100%;
+}
+
+.connexion-form input:not([type="hidden"]) {
+    width: 240px;
+    max-width: 100%;
+    height: 45px;
+    border: none;
+    border-radius: 25px;
+    background-color: #d8bfd0;
+    text-align: center;
+    font-size: 18px;
+    color: #333;
+}
+
+.connexion-form input::placeholder {
+    color: #555;
+    opacity: 1;
+}
+
+.connexion-form .btn-valider {
+    margin-top: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}{{ title }}{% endblock %}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styleConnexion.css') }}">
+    </head>
+
+    <body>
+        <header class="header">
+            <img class="header-logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo de l'IUT'O">
+            <div class="header-title-div">
+                <h1 class="header-title">Form@Cost'O</h1>
+            </div>
+        </header>
+        <main class="connexion-page">
+            <h1>Connexion</h1>
+            <div class="connexion-card">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="connexion-messages" role="alert">
+                            {% for category, message in messages %}
+                                <p class="connexion-message connexion-message-{{ category }}">{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                <form method="POST" action="{{ url_for('connexion.login') }}" class="connexion-form">
+                    <input
+                        id="username"
+                        name="username"
+                        type="text"
+                        placeholder="Nom d'utilisateur"
+                        aria-label="Nom d'utilisateur"
+                        required
+                    >
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        placeholder="Mot de passe"
+                        aria-label="Mot de passe"
+                        required
+                    >
+                    <input
+                        id="database"
+                        name="database"
+                        type="text"
+                        placeholder="Base de données"
+                        aria-label="Base de données"
+                        required
+                    >
+                    <input type="hidden" name="next" value="{{ next_url }}">
+                    <input type="submit" value="Valider" class="btn-valider">
+                </form>
+            </div>
+        </main>
+    </body>
+</html>

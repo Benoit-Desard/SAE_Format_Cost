@@ -1,13 +1,12 @@
 {% extends "base.html" %}
 {% block head %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styleInsertion.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styleHeader.css') }}">
 {% endblock %}
 {% block main %}
         <h1>Insertion</h1>
         <div class="insertion-layout">
             <div class="zone-insertion">
-                <form id="formulaireImport" class="carte-chargement" action="{{ url_for('upload_files') }}" method="post" enctype="multipart/form-data">
+                <form id="formulaireImport" class="carte-chargement" action="{{ url_for('insertion.upload_files') }}" method="post" enctype="multipart/form-data">
                     <label class="zone-depot" for="fichier">
                         <span class="icone-plus">+</span>
                         <span>Drag and drop</span>
@@ -17,7 +16,7 @@
                     </div>
                     <button class="bouton-valider" id="validerBtn" type="submit">Valider</button>
                 </form>
-                <a class="bouton-template" href="{{ url_for('download_template') }}">
+                <a class="bouton-template" href="{{ url_for('insertion.download_template') }}">
                     Télécharger le template de<br> formalisation Excel
                 </a>
                 <p style="text-align: center; font-size: 0.9rem;"><i>
@@ -48,5 +47,5 @@
                 </div>
             </div>
         </div>
-    <script src="{{ url_for('static', filename='scripts/insertion.js') }}"></script>
+    <script src="{{ url_for('static', filename='script/insertion.js') }}"></script>
 {% endblock %}

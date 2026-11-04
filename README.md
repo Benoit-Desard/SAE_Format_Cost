@@ -56,9 +56,7 @@ D'autre part, à titre individuel, nous vous demandons de rendre compte de votre
 1. Lancer le serveur Flask :
 
     ```bash
-    cd src && flask run
+    cd Flask && flask run
     ```
 
-2. Aller sur la page de consultation (la seule fonctionnelle pour l'instant)
-
-    Aller dans un navigateur et rentrer l'addresse `http://127.0.0.1:5000/consultation/`
+2. Aller dans un navigateur et rentrer l'addresse `http://127.0.0.1:5000/` pour accéder à l'application.
