@@ -8,6 +8,7 @@ body {
     align-items: stretch;
     background-color: #8b0565;
     width: 100%;
+    box-shadow: 0 4px 10px rgba(58, 20, 48, 0.18);
 }
 
 #header-logo {
