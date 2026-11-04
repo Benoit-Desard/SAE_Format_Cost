@@ -10,6 +10,7 @@ const boutonValidation = document.getElementById("validerBtn");
 const resultatsImport = document.getElementById("resultatsImport");
 let fichiers = [];
 const extensionsExcel = [".xls", ".xlsx", ".xlsm"];
+const nombreFichiers = document.getElementById("nombreFichiers");
 
 /**
  * Vérifie qu'un fichier possède une extension Excel autorisée.
@@ -73,18 +74,35 @@ function afficherFichiers() {
         ligne.append(nom, supprimer);
         fichiersSelectionnes.append(ligne);
     });
+    nombreFichiers.hidden = fichiers.length === 0;
+    nombreFichiers.textContent =
+    fichiers.length === 1
+        ? "1 fichier sélectionné"
+        : `${fichiers.length} fichiers sélectionnés`;   
 }
 
 fichier.addEventListener("change", () => {
     mettreAJourFichiers(fichier.files);
 });
 
+zoneDepot.addEventListener("dragenter", (event) => {
+    event.preventDefault();
+    zoneDepot.classList.add("zone-active");
+});
+
 zoneDepot.addEventListener("dragover", (event) => {
     event.preventDefault();
+    zoneDepot.classList.add("zone-active");
+});
+
+
+zoneDepot.addEventListener("dragleave", () => {
+    zoneDepot.classList.remove("zone-active");
 });
 
 zoneDepot.addEventListener("drop", (event) => {
     event.preventDefault();
+    zoneDepot.classList.remove("zone-active");
     mettreAJourFichiers(event.dataTransfer.files);
 });
 
@@ -132,8 +150,10 @@ async function suivreImportation(identifiant) {
     etapeImport.textContent = importation.etape;
 
     if (importation.statut === "termine" || importation.statut === "erreur") {
+        progressionImport.classList.add("import-termine");
         afficherResultats(importation);
         boutonValidation.disabled = false;
+        boutonValidation.textContent = "Importer";
         if (importation.statut === "erreur") {
             etapeImport.textContent = `Erreur : ${importation.etape}`;
         }
@@ -141,10 +161,7 @@ async function suivreImportation(identifiant) {
     }
 
     return new Promise((resolve) => {
-        window.setTimeout(
-            () => suivreImportation(identifiant).then(resolve),
-            500,
-        );
+        window.setTimeout(() => suivreImportation(identifiant).then(resolve),500,);
     });
 }
 
@@ -189,9 +206,13 @@ function afficherResultats(importation) {
                 .filter((resultat) => !resultat.valide)
                 .forEach((resultat) => {
                     const detail = document.createElement("li");
-                    detail.textContent = `${resultat.feuille || "Fichier"} : ${
-                        resultat.message
-                    }`;
+                    const feuille = document.createElement("strong");
+                    feuille.textContent = resultat.feuille || "Fichier";
+
+                    const message = document.createElement("span");
+                    message.textContent = resultat.message;
+
+                    detail.append(feuille, message);
                     details.append(detail);
                 });
             ligne.append(details);
@@ -200,6 +221,17 @@ function afficherResultats(importation) {
         resultatsImport.append(ligne);
     });
     resultatsImport.hidden = importation.resultats.length === 0;
+
+    const nombreValides = [...resultatsParFichier.values()].filter(
+    (resultatsFichier) =>
+        resultatsFichier.every((resultat) => resultat.valide),
+    ).length;
+
+    const nombreInvalides = resultatsParFichier.size - nombreValides;
+    const resume = document.createElement("p");
+    resume.className = "resume-resultats";
+    resume.textContent = `${nombreValides} fichier(s) valide(s), ${nombreInvalides} fichier(s) en erreur`;
+    resultatsImport.append(resume);
 }
 
 /**
@@ -211,7 +243,9 @@ function afficherResultats(importation) {
 formulaireImport.addEventListener("submit", async (event) => {
     event.preventDefault();
     boutonValidation.disabled = true;
+    boutonValidation.textContent = "Importation...";
     progressionImport.hidden = false;
+    progressionImport.classList.remove("import-termine");
     resultatsImport.replaceChildren();
     resultatsImport.hidden = true;
     etapeImport.textContent = "Envoi des fichiers...";
@@ -235,7 +269,9 @@ formulaireImport.addEventListener("submit", async (event) => {
             viderFileImport();
         }
     } catch (erreur) {
+        progressionImport.classList.add("import-termine");
         etapeImport.textContent = `Erreur : ${erreur.message}`;
         boutonValidation.disabled = false;
+        boutonValidation.textContent = "Importer";
     }
 });

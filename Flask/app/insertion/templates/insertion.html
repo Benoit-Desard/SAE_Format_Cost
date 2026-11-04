@@ -14,6 +14,7 @@
                     <input id="fichier" name="files" type="file" class="input-fichier" accept=".xls,.xlsx,.xlsm" multiple>
                     <div class="fichiers-selectionnes" id="fichiersSelectionnes" hidden>
                     </div>
+                    <p id="nombreFichiers" class="nombre-fichiers" hidden></p>
                     <button class="bouton-valider" id="validerBtn" type="submit">Importer</button>
                 </form>
                 <a class="bouton-template" href="{{ url_for('insertion.download_template') }}">
@@ -28,12 +29,12 @@
                 {% if message %}
                     <p class="message-insertion">{{ message }}</p>
                 {% endif %}
-                <div class="progression-import" id="progressionImport" hidden>
+                <div class="progression-import" id="progressionImport" role="status" aria-live="polite" hidden>
                     <p id="etapeImport">Import en attente...</p>
                     <progress id="barreProgression" value="0" max="100">0 %</progress>
                     <span id="pourcentageImport">0 %</span>
                 </div>
-                <div class="resultats-insertion" id="resultatsImport">
+                <div class="resultats-insertion" id="resultatsImport" aria-live="polite">
                     {% if results %}
                         {% for result in results %}
                             <p class="{{ 'resultat-valide' if result.valide else 'resultat-invalide' }}">

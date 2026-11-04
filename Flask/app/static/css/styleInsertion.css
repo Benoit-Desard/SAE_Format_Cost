@@ -1,3 +1,7 @@
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Structure générale de la page
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 main {
     min-height: calc(100vh - 130px);
     box-sizing: border-box;
@@ -41,6 +45,14 @@ main > h1 {
     box-shadow: 0 14px 35px rgba(66, 29, 55, 0.09);
 }
 
+.informations-import {
+    padding-top: 4px;
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Dépôt et sélection des fichiers
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 .carte-chargement {
     width: 100%;
     min-height: 0;
@@ -71,10 +83,15 @@ main > h1 {
 }
 
 .zone-depot:hover,
-.zone-depot:focus-within {
+.zone-depot:focus-within,
+.zone-depot.zone-active {
     border-color: #8b0565;
-    background: #eee1eb;
+    background: #ead5e5;
     transform: translateY(-2px);
+}
+
+.zone-depot.zone-active {
+    transform: scale(1.02);
 }
 
 .icone-plus {
@@ -109,6 +126,7 @@ main > h1 {
     gap: 8px;
     font-size: 0.88rem;
     font-weight: 600;
+    animation: apparition-fichier 0.25s ease-out;
 }
 
 .nom-fichier {
@@ -127,6 +145,10 @@ main > h1 {
     font-size: 1.7rem;
     line-height: 0.8;
 }
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Boutons et aide à l'importation
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 .bouton-valider,
 .bouton-template {
@@ -155,8 +177,9 @@ main > h1 {
 }
 
 .bouton-valider:disabled {
+    position: relative;
     cursor: wait;
-    opacity: 0.65;
+    opacity: 0.7;
 }
 
 .bouton-template {
@@ -177,9 +200,9 @@ main > h1 {
     text-align: center;
 }
 
-.informations-import {
-    padding-top: 4px;
-}
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Progression de l'importation
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 .message-insertion {
     margin: 0 0 18px;
@@ -209,12 +232,43 @@ main > h1 {
 }
 
 .progression-import progress {
+    appearance: none;
     width: 100%;
     height: 12px;
     border: 0;
     border-radius: 999px;
     overflow: hidden;
     accent-color: #79c96a;
+}
+
+.progression-import progress::-webkit-progress-bar {
+    background-color: #eee5eb;
+    border-radius: 999px;
+}
+
+.progression-import progress::-webkit-progress-value {
+    background: linear-gradient(
+        45deg,
+        #79c96a 25%,
+        #8de779 25%,
+        #7be563 50%,
+        #54d53d 50%,
+        #34e215 75%,
+        #2beb00 75%
+    );
+    background-size: 30px 30px;
+    border-radius: 999px;
+    animation: chargement 1s linear infinite;
+}
+
+.progression-import.import-termine progress::-webkit-progress-value {
+    animation: none;
+    background-position: 0 0;
+}
+
+.progression-import.import-termine progress::-moz-progress-bar {
+    animation: none;
+    background-position: 0 0;
 }
 
 .progression-import span {
@@ -224,6 +278,10 @@ main > h1 {
     font-size: 0.9rem;
     font-weight: 700;
 }
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Résultats et détails des erreurs
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 .resultats-insertion {
     width: 100%;
@@ -238,6 +296,7 @@ main > h1 {
     font-size: 0.92rem;
     line-height: 1.35;
     overflow-wrap: anywhere;
+    animation: apparition 0.3s ease-out;
 }
 
 .resultats-insertion .titre-resultat {
@@ -247,12 +306,29 @@ main > h1 {
 }
 
 .details-resultat {
-    margin: 8px 0 0;
-    padding-left: 24px;
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
 }
 
-.details-resultat li + li {
-    margin-top: 4px;
+.details-resultat li {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.35fr) minmax(0, 1fr);
+    gap: 8px 14px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.details-resultat strong {
+    color: #7d2420;
+}
+
+.details-resultat span {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .resultat-valide {
@@ -265,12 +341,83 @@ main > h1 {
     background: #fff0ef;
 }
 
+.resume-resultats {
+    margin: 0 0 14px;
+    color: #5b1649;
+    font-weight: 700;
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Accessibilité et états de focus
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 button:focus-visible,
 a:focus-visible,
 .zone-depot:focus-within {
     outline: 3px solid #d59bc2;
     outline-offset: 3px;
 }
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Animations
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes apparition-fichier {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes chargement {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 30px 0;
+    }
+}
+
+@keyframes rotation {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.bouton-valider:disabled::after {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 8px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    vertical-align: -2px;
+    animation: rotation 0.7s linear infinite;
+}
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Adaptation aux petits écrans
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 @media (max-width: 760px) {
     main {
@@ -292,5 +439,10 @@ a:focus-visible,
     .informations-import {
         width: min(100%, 560px);
         margin: 0 auto;
+    }
+
+    .details-resultat li {
+        grid-template-columns: 1fr;
+        gap: 3px;
     }
 }
