@@ -1,12 +1,12 @@
 from dataclasses import dataclass
 
-from flask import current_app, session
+from flask import session
 from flask_login import UserMixin
-from sqlalchemy import URL, create_engine
 from sqlalchemy.exc import SQLAlchemyError
 
 from . import app
-from .app import DatabaseConnection, login_manager
+from .app import login_manager
+from .database import connect_database
 
 
 @dataclass
@@ -28,27 +28,11 @@ def load_user(connection_id):
 
         username, password, database = credentials
         try:
-            engine = create_engine(
-                URL.create(
-                    drivername="mysql+pymysql",
-                    username=username,
-                    password=password,
-                    host=current_app.config["DATABASE_HOST"],
-                    port=current_app.config["DATABASE_PORT"],
-                    database=database,
-                ),
-                pool_pre_ping=True,
-                connect_args={"connect_timeout": current_app.config["DATABASE_CONNECT_TIMEOUT"]},
-            )
-            with engine.connect():
-                pass
+            connection = connect_database(username, password, database)
         except SQLAlchemyError:
-            if "engine" in locals():
-                engine.dispose()
             session.pop("database_credentials", None)
             return None
 
-        connection = DatabaseConnection(engine, username, database)
         app.database_connection = connection
 
     return DatabaseUser(

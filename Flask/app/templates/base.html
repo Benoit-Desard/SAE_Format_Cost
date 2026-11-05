@@ -4,8 +4,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Form@Cost'O - {% block title %}{{ title }}{% endblock %}</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='css/styleHeader.css') }}">
-        {% block head %}
-        {% endblock %}
+        {% block head %}{% endblock %}
     </head>
 
     <body>
@@ -13,6 +12,7 @@
             <img id="header-logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
             <div id="ctn_header">
                 <h1>Form@Cost'O</h1>
+                {% block nav %}
                 <nav>
                     <ul>
                         <li><a class="{{ 'active' if request.endpoint == 'consultation.consultation' else '' }}" href="{{ url_for('consultation.consultation') }}">Consulter</a></li>
@@ -21,13 +21,9 @@
                         <li><a href="{{ url_for('connexion.logout') }}" onclick="return window.confirm('Êtes-vous sûr de vouloir vous déconnecter ?');">Se déconnecter</a></li>
                     </ul>
                 </nav>
+                {% endblock %}
             </div>
         </header>
-
-        {% block content %}
-        <main id="main" role=" main" class=" container">
-            {% block main %}{% endblock %}
-        </main>
-        {% endblock %}
+        {% block main %}{% endblock %}
     </body>
 </html>

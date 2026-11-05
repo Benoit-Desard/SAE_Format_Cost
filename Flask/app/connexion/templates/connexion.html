@@ -1,60 +1,32 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{% block title %}{{ title }}{% endblock %}</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/styleConnexion.css') }}">
-    </head>
-
-    <body>
-        <header class="header">
-            <img class="header-logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo de l'IUT'O">
-            <div class="header-title-div">
-                <h1 class="header-title">Form@Cost'O</h1>
+{% extends "base.html" %}
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styleConnexion.css') }}">
+{% endblock %}
+{% block nav %}
+{% endblock %}
+{% block main %}
+    <main class="connexion-page">
+        <h1>Connexion</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            <div class="connexion-messages" role="alert">
+                {% for category, message in messages %}
+                    <p class="connexion-message connexion-message-{{ category }}">{{ message }}</p>
+                {% endfor %}
             </div>
-        </header>
-        <main class="connexion-page">
-            <h1>Connexion</h1>
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                    <div class="connexion-messages" role="alert">
-                        {% for category, message in messages %}
-                            <p class="connexion-message connexion-message-{{ category }}">{{ message }}</p>
-                        {% endfor %}
-                    </div>
-                {% endif %}
-            {% endwith %}
-            <div class="connexion-card">
-                <form method="POST" action="{{ url_for('connexion.login') }}" class="connexion-form">
-                    <input
-                        id="username"
-                        name="username"
-                        type="text"
-                        placeholder="Nom d'utilisateur"
-                        aria-label="Nom d'utilisateur"
-                        required
-                    >
-                    <input
-                        id="password"
-                        name="password"
-                        type="password"
-                        placeholder="Mot de passe"
-                        aria-label="Mot de passe"
-                        required
-                    >
-                    <input
-                        id="database"
-                        name="database"
-                        type="text"
-                        placeholder="Base de données"
-                        aria-label="Base de données"
-                        required
-                    >
-                    <input type="hidden" name="next" value="{{ next_url }}">
-                    <input type="submit" value="Valider" class="btn-valider">
-                </form>
-            </div>
-        </main>
-    </body>
-</html>
+        {% endwith %}
+        <div class="connexion-card">
+            <form class="connexion-form" method="POST" action="{{ url_for('connexion.login') }}">
+                {{ form.hidden_tag() }}
+                {% for field_errors in form.errors.values() %}
+                    {% for error in field_errors %}
+                        <p class="connexion-message connexion-message-error">{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+                {{ form.username(placeholder="Nom d'utilisateur", aria_label="Nom d'utilisateur") }}
+                {{ form.password(placeholder="Mot de passe", aria_label="Mot de passe") }}
+                {{ form.database(placeholder="Base de données", aria_label="Base de données") }}
+                <input type="submit" value="Se connecter" class="btn-valider">
+            </form>
+        </div>
+    </main>
+{% endblock %}
