@@ -1,0 +1,53 @@
+#main {
+    padding: 24px;
+}
+
+#main h1,
+#main h2 {
+    color: #5d174e;
+}
+
+
+.table-container {
+    overflow-x: auto;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.table-container th,
+.table-container td {
+    padding: 10px 12px;
+    border: 1px solid #d8d8d8;
+    text-align: left;
+}
+
+.table-container th {
+    background: #f3e8f0;
+}
+
+.table-container tbody tr:nth-child(even) {
+    background: #faf7f9;
+}
+
+.onglets {
+    display: flex;
+    width: 100%;
+    gap: 4px;
+    border-bottom: 2px solid #8b0565;
+}
+
+.onglets button {
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    background: #eee;
+    cursor: pointer;
+}
+
+.onglets button:hover {
+    background: #f3e8f0;
+}

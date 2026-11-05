@@ -1,6 +1,35 @@
 {% extends "base.html" %}
 {% block head %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styleAnalyse.css') }}">
+    
 {% endblock %}
 {% block main %}
+<main>
+<h1>Analyse des données</h1>
+
+<div class="onglets">
+  <button data-cible="contenu-but1">BUT 1</button>
+  <button data-cible="contenu-but2">BUT 2</button>
+  <button data-cible="contenu-but3">BUT 3</button>
+</div>
+
+  <div class="contenus">
+  <section id="contenu-but1" hidden>
+    <h2>Analyse du BUT 1</h2>
+    <p>Les informations du BUT 1 iront ici.</p>
+  </section>
+
+  <section id="contenu-but2" hidden>
+    <h2>Analyse du BUT 2</h2>
+    <p>Les informations du BUT 2 iront ici.</p>
+  </section>
+
+  <section id="contenu-but3" hidden>
+    <h2>Analyse du BUT 3</h2>
+    <p>Les informations du BUT 3 iront ici.</p>
+  </section>
+  </div>
+
+</main>
+<script src="{{ url_for('static', filename='script/analyse.js') }}"></script>
 {% endblock %}
