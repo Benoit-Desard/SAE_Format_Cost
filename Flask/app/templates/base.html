@@ -9,20 +9,24 @@
 
     <body>
         <header class="header">
-            <img id="header-logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
-            <div id="ctn_header">
-                <h1>Form@Cost'O</h1>
-                {% block nav %}
-                <nav>
-                    <ul>
-                        <li><a class="{{ 'active' if request.endpoint == 'consultation.consultation' else '' }}" href="{{ url_for('consultation.consultation') }}">Consulter</a></li>
-                        <li><a class="{{ 'active' if request.endpoint == 'insertion.insertion' else '' }}" href="{{ url_for('insertion.insertion') }}">Insérer</a></li>
-                        <li><a class="{{ 'active' if request.endpoint == 'analyse.analyse' else '' }}" href="{{ url_for('analyse.analyse') }}">Analyser</a></li>
-                        <li><a href="{{ url_for('connexion.logout') }}" onclick="return window.confirm('Êtes-vous sûr de vouloir vous déconnecter ?');">Se déconnecter</a></li>
-                    </ul>
-                </nav>
-                {% endblock %}
+            <div class="header-left">
+                <img id="header-logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
             </div>
+            
+            <div class="header-center">
+                <h1>Form@Cost'O</h1>
+            </div>
+        
+            {% block nav %}
+            <nav class="header-right">
+                <ul>
+                    <li><a class="{{ 'active' if request.endpoint == 'consultation.consultation' else '' }}" href="{{ url_for('consultation.consultation') }}">Consulter</a></li>
+                    <li><a class="{{ 'active' if request.endpoint == 'insertion.insertion' else '' }}" href="{{ url_for('insertion.insertion') }}">Insérer</a></li>
+                    <li><a class="{{ 'active' if request.endpoint == 'analyse.analyse' else '' }}" href="{{ url_for('analyse.analyse') }}">Analyser</a></li>
+                    <li><a class="logout-btn" href="{{ url_for('connexion.logout') }}" onclick="return window.confirm('Êtes-vous sûr de vouloir vous déconnecter ?');">Se déconnecter</a></li>
+                </ul>
+            </nav>
+            {% endblock %}
         </header>
         {% block main %}{% endblock %}
     </body>
