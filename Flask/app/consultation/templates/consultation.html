@@ -1,6 +1,85 @@
 {% extends "base.html" %}
 {% block head %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styleConsultation.css') }}">
+    <script src="{{ url_for('static', filename='script/consultation.js') }}"></script>
 {% endblock %}
 {% block main %}
+    <main>
+        <div id="left-body">
+            <h2>Consultation</h2>
+            <form action="/consultation/" method="get" id="trie-selection">
+                <select name="departement">
+                    <option value="">Départements</option>
+                    {% for nom in dep_noms %}
+                        <option value="{{ nom }}">{{ nom }}</option>
+                    {% endfor %}
+                </select>
+                <select name="niveaux">
+                    <option value="">Niveaus</option>
+                    {% for nom in niv_noms %}
+                        <option value="{{ nom }}">{{ nom }}</option>
+                    {% endfor %}
+                </select>
+                <select name="parcours">
+                    <option value="">Parcours</option>
+                    {% for nom in parc_noms %}
+                        <option value="{{ nom }}">{{ nom }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Valider</button>
+            </form>
+        </div>
+        <div class="tabs">
+            <div id="selector">
+                <input type="radio" id="tab-cours" name="tab" checked>
+                <label for="tab-cours">Cours</label>
+                <input type="radio" id="tab-competance" name="tab">
+                <label for="tab-competance">Competances</label>
+            </div>
+            <div id="content_cours" class="tab-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code pn</th>
+                            <th>Mutualite</th>
+                            <th>Intitulé</th>
+                            <th>Group CM</th>
+                            <th>Group TP</th>
+                            <th>Group TD</th>
+                            <th>Remarque</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for key, valeur in les_cours.items() %}
+                            <tr>
+                                <td>{{ key }}</td>
+                                {% for info in valeur.values() %}
+                                    <td>{{ info }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="content_competance" class="tab-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Compétance</th>
+                            <th>UE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for key, valeur in les_comp.items() %}
+                            <tr>
+                                <td>{{ key }}</td>
+                                <td>{{ valeur | join(', ') }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
 {% endblock %}
