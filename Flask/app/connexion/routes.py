@@ -1,5 +1,5 @@
 from flask import flash, redirect, render_template, request, session, url_for
-from flask_login import current_user, login_user, logout_user
+from flask_login import current_user, login_required, login_user, logout_user
 from sqlalchemy.exc import SQLAlchemyError
 
 from .. import app
@@ -38,6 +38,7 @@ def login():
 
 
 @connexion_bp.route("/logout/")
+@login_required
 def logout():
     disconnect_database(app.database_connection)
     app.database_connection = None
