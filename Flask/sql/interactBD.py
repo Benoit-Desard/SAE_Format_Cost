@@ -351,16 +351,33 @@ class InteractBD:
             code_ep=code_ep,
         )
 
-    def insert_inclure(self, code_comp: str, code_ue: str) -> Inclure:
+    def insert_inclure(
+        self,
+        id_parc: int,
+        id_sem: int,
+        id_niv: int,
+        code_comp: str,
+        code_ue: str,
+    ) -> Inclure:
         """
         Insère une nouvelle instance dans la table Inclure avec les valeurs fournies.
         Args:
+            id_parc (int): L'identifiant du parcours.
+            id_sem (int): L'identifiant du semestre.
+            id_niv (int): L'identifiant du niveau.
             code_comp (str): Le code de la compétence.
             code_ue (str): Le code de l'UE.
         Returns:
             Inclure: L'instance nouvellement créée et insérée dans la table Inclure.
         """
-        return self.insert(Inclure, code_comp=code_comp, code_ue=code_ue)
+        return self.insert(
+            Inclure,
+            id_parc=id_parc,
+            id_sem=id_sem,
+            id_niv=id_niv,
+            code_comp=code_comp,
+            code_ue=code_ue,
+        )
 
     def insert_informations_dep(self, **values: Any) -> InformationsDep:
         """

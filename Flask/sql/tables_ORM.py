@@ -22,6 +22,9 @@ class Appartenir(Base):
     semestre: Mapped["Semestre"] = relationship(back_populates="appartenances")
     niveau: Mapped["Niveau"] = relationship(back_populates="appartenances")
     cours: Mapped[list["Cours"]] = relationship(back_populates="appartenance")
+    competences: Mapped[list["Competence"]] = relationship(
+        back_populates="appartenance"
+    )
 
 
 class Cours(Base):
@@ -67,10 +70,24 @@ class Cours(Base):
 class Competence(Base):
     __tablename__ = "Competence"
 
-    code_comp: Mapped[str] = mapped_column("Code_Comp", String(255), primary_key=True)
+    id_parc: Mapped[int] = mapped_column("id_Parc", Integer, primary_key=True)
+    id_sem: Mapped[int] = mapped_column("id_Sem", Integer, primary_key=True)
+    id_niv: Mapped[int] = mapped_column("id_Niv", Integer, primary_key=True)
+    code_comp: Mapped[str] = mapped_column(
+        "Code_Comp", String(255), primary_key=True
+    )
     nom_comp: Mapped[str | None] = mapped_column("Nom_Comp", String(255))
     ects_comp: Mapped[str | None] = mapped_column("ECTS_Comp", String(255))
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["id_Parc", "id_Sem", "id_Niv"],
+            ["Appartenir.id_Parc", "Appartenir.id_Sem", "Appartenir.id_Niv"],
+        ),
+    )
 
+    appartenance: Mapped["Appartenir"] = relationship(
+        back_populates="competences"
+    )
     cours_lies: Mapped[list["Lier"]] = relationship(
         back_populates="competence", cascade="all, delete-orphan"
     )
@@ -144,7 +161,7 @@ class Lier(Base):
         "Code_PN", Integer, primary_key=True
     )
     code_comp: Mapped[str] = mapped_column(
-        "Code_Comp", String(255), ForeignKey("Competence.Code_Comp"), primary_key=True
+        "Code_Comp", String(255), primary_key=True
     )
     poids: Mapped[str | None] = mapped_column("poids", String(255))
     __table_args__ = (
@@ -157,6 +174,15 @@ class Lier(Base):
                 "Cours.Code_PN",
             ],
         ),
+        ForeignKeyConstraint(
+            ["id_Parc", "id_Sem", "id_Niv", "Code_Comp"],
+            [
+                "Competence.id_Parc",
+                "Competence.id_Sem",
+                "Competence.id_Niv",
+                "Competence.Code_Comp",
+            ],
+        ),
     )
 
     cours: Mapped["Cours"] = relationship(back_populates="competences_liees")
@@ -166,11 +192,25 @@ class Lier(Base):
 class Inclure(Base):
     __tablename__ = "Inclure"
 
+    id_parc: Mapped[int] = mapped_column("id_Parc", Integer, primary_key=True)
+    id_sem: Mapped[int] = mapped_column("id_Sem", Integer, primary_key=True)
+    id_niv: Mapped[int] = mapped_column("id_Niv", Integer, primary_key=True)
     code_comp: Mapped[str] = mapped_column(
-        "Code_Comp", String(255), ForeignKey("Competence.Code_Comp"), primary_key=True
+        "Code_Comp", String(255), primary_key=True
     )
     code_ue: Mapped[str] = mapped_column(
         "Code_UE", String(255), ForeignKey("UE.Code_UE"), primary_key=True
+    )
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["id_Parc", "id_Sem", "id_Niv", "Code_Comp"],
+            [
+                "Competence.id_Parc",
+                "Competence.id_Sem",
+                "Competence.id_Niv",
+                "Competence.Code_Comp",
+            ],
+        ),
     )
 
     competence: Mapped["Competence"] = relationship(back_populates="ues")
