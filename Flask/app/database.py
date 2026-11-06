@@ -16,7 +16,6 @@ def connect_database(username: str, password: str, database: str) -> DatabaseCon
             database=database,
         ),
         pool_pre_ping=True,
-        connect_args={"connect_timeout": current_app.config["DATABASE_CONNECT_TIMEOUT"]},
     )
     try:
         with engine.connect():

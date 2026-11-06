@@ -1,4 +1,5 @@
 from flask import jsonify, render_template, request, send_file
+from flask_login import login_required
 
 from . import insertion_bp
 from .constantes import CHEMIN_DONNEES
@@ -6,6 +7,7 @@ from .services import (lancer_importation,preparer_upload,recuperer_progression,
 
 
 @insertion_bp.route("/insertion/")
+@login_required
 def insertion():
     """
     Route pour la page d'insertion de fichiers Excel.
@@ -14,6 +16,7 @@ def insertion():
 
 
 @insertion_bp.route("/insertion/upload/", methods=["POST"])
+@login_required
 def upload_files():
     """
     Route pour le téléchargement et la préparation des fichiers Excel.
@@ -35,6 +38,7 @@ def upload_files():
 
 
 @insertion_bp.route("/insertion/progression/<identifiant>")
+@login_required
 def progression_importation(identifiant):
     """
     Route pour récupérer la progression de l'importation d'un fichier Excel.
@@ -50,6 +54,7 @@ def progression_importation(identifiant):
 
 
 @insertion_bp.route("/insertion/template/")
+@login_required
 def download_template():
     """
     Route pour télécharger le fichier template Excel.
