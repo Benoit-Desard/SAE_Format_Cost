@@ -70,11 +70,6 @@ class InteractBD:
                 database=database,
             ),
             pool_pre_ping=True,
-            connect_args={
-                "connect_timeout": int(
-                    os.environ.get("DATABASE_CONNECT_TIMEOUT", "5")
-                )
-            },
         )
 
     def get_all(self, table: type[Model]) -> list[Model]:
@@ -97,17 +92,6 @@ class InteractBD:
             Model | None: L'instance correspondante si trouvée, sinon None.
         """
         return self.session.get(table, primary_key)
-
-    def get_instance_with_pk(self, table_cible: type[Model], pk_cible: Any) -> Model | None:
-        """
-        Récupère une instance d'une table cible en utilisant sa clé primaire.
-        Args:
-            table_cible (type[Model]): La classe de modèle SQLAlchemy représentant la table cible.
-            pk_cible (Any): La valeur de la clé primaire de l'instance à récupérer.
-        Returns:
-            Model | None: L'instance correspondante si trouvée, sinon None.
-        """
-        return self.get_by_pk(table_cible, pk_cible)
 
     def get_appartenir(self) -> list[Appartenir]:
         """
