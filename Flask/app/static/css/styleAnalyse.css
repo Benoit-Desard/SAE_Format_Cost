@@ -57,6 +57,8 @@
     flex-wrap: wrap;
     gap: 8px;
     border-bottom: 2px solid #8b0565;
+    margin-left: 10px;
+    margin-right: 10px;
 }
 
 .onglets button {
