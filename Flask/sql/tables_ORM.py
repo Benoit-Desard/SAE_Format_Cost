@@ -260,9 +260,9 @@ class InformationsDep(Base):
     id_info_dep: Mapped[int] = mapped_column(
         "id_Info_Dep", Integer, primary_key=True
     )
-    annee_univ: Mapped[str | None] = mapped_column("Annee_Univ", String(42))
-    conseil_g: Mapped[str | None] = mapped_column("Conseil_G", String(42))
-    cfvu: Mapped[str | None] = mapped_column("CFVU", String(42))
+    annee_univ: Mapped[str | None] = mapped_column("Annee_Univ", String(255))
+    conseil_g: Mapped[str | None] = mapped_column("Conseil_G", String(255))
+    cfvu: Mapped[str | None] = mapped_column("CFVU", String(255))
 
     departement: Mapped["Departement"] = relationship(back_populates="informations")
 
@@ -273,8 +273,8 @@ class InformationsNiv(Base):
     id_info_niv: Mapped[int] = mapped_column(
         "id_Info_Niv", Integer, primary_key=True
     )
-    vdi: Mapped[str | None] = mapped_column("VDI", String(42))
-    vet: Mapped[str | None] = mapped_column("VET", String(42))
+    vdi: Mapped[str | None] = mapped_column("VDI", String(255))
+    vet: Mapped[str | None] = mapped_column("VET", String(255))
     id_niv: Mapped[int] = mapped_column(
         "id_Niv", Integer, ForeignKey("Niveau.id_Niv")
     )
@@ -289,28 +289,28 @@ class NbHeureResrc(Base):
         "id_Nb_HRsrc", Integer, primary_key=True
     )
     nb_heure_cminit: Mapped[str | None] = mapped_column(
-        "nb_Heure_CMinit", String(42)
+        "nb_Heure_CMinit", String(255)
     )
     nb_heure_cmapp: Mapped[str | None] = mapped_column(
-        "nb_Heure_CMApp", String(42)
+        "nb_Heure_CMApp", String(255)
     )
     nb_heure_tpinit: Mapped[str | None] = mapped_column(
-        "nb_Heure_TPinit", String(42)
+        "nb_Heure_TPinit", String(255)
     )
     nb_heure_tpapp: Mapped[str | None] = mapped_column(
-        "nb_Heure_TPApp", String(42)
+        "nb_Heure_TPApp", String(255)
     )
     nb_heure_tdinit: Mapped[str | None] = mapped_column(
-        "nb_Heure_TDInit", String(42)
+        "nb_Heure_TDInit", String(255)
     )
     nb_heure_tdapp: Mapped[str | None] = mapped_column(
-        "nb_Heure_TDApp", String(42)
+        "nb_Heure_TDApp", String(255)
     )
     nb_heure_autonominit: Mapped[str | None] = mapped_column(
-        "nb_Heure_Autonominit", String(42)
+        "nb_Heure_Autonominit", String(255)
     )
     nb_heure_autonom_app: Mapped[str | None] = mapped_column(
-        "nb_Heure_Autonom_App", String(42)
+        "nb_Heure_Autonom_App", String(255)
     )
 
     cours: Mapped[list["Cours"]] = relationship(back_populates="heures")
@@ -320,7 +320,7 @@ class Niveau(Base):
     __tablename__ = "Niveau"
 
     id_niv: Mapped[int] = mapped_column("id_Niv", Integer, primary_key=True)
-    nom_niv: Mapped[str | None] = mapped_column("nom_Niv", String(42))
+    nom_niv: Mapped[str | None] = mapped_column("nom_Niv", String(255))
 
     informations: Mapped[list["InformationsNiv"]] = relationship(
         back_populates="niveau"
@@ -336,7 +336,7 @@ class Parcours(Base):
     __tablename__ = "Parcours"
 
     id_parc: Mapped[int] = mapped_column("id_Parc", Integer, primary_key=True)
-    nom_parc: Mapped[str | None] = mapped_column("nom_Parc", String(42))
+    nom_parc: Mapped[str | None] = mapped_column("nom_Parc", String(255))
 
     appartenances: Mapped[list["Appartenir"]] = relationship(
         back_populates="parcours"
@@ -347,7 +347,7 @@ class Semestre(Base):
     __tablename__ = "Semestre"
 
     id_sem: Mapped[int] = mapped_column("id_Sem", Integer, primary_key=True)
-    nom_sem: Mapped[str | None] = mapped_column("nom_Sem", String(42))
+    nom_sem: Mapped[str | None] = mapped_column("nom_Sem", String(255))
 
     appartenances: Mapped[list["Appartenir"]] = relationship(
         back_populates="semestre"
@@ -357,7 +357,7 @@ class Departement(Base):
     __tablename__ = "Departement"
 
     code_dpt: Mapped[int] = mapped_column("code_Dpt", Integer, primary_key=True)
-    nom_dep: Mapped[str | None] = mapped_column("nom_Dep", String(42))
+    nom_dep: Mapped[str | None] = mapped_column("nom_Dep", String(255))
     id_info_dep: Mapped[int] = mapped_column(
         "id_Info_Dep",
         Integer,
