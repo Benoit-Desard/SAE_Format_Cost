@@ -1,6 +1,93 @@
 {% extends "base.html" %}
 {% block head %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styleAnalyse.css') }}">
+    
 {% endblock %}
 {% block main %}
+<main>
+
+{% macro tableau_cours(les_cours, departement_selectionne) %}
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>ID parcours</th>
+        <th>ID semestre</th>
+        <th>ID niveau</th>
+        <th>Code PN</th>
+        <th>Mutualité</th>
+        <th>Intitulé</th>
+        <th>Groupes CM</th>
+        <th>Groupes TP</th>
+        <th>Groupes TD</th>
+        <th>Remarque</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if not departement_selectionne %}
+      <tr>
+        <td colspan="11">Sélectionnez un département pour afficher les cours.</td>
+      </tr>
+      {% else %}
+      {% for code_pn, cour in les_cours.items() %}
+      <tr>
+        <td>{{ cour["id_parc"] }}</td>
+        <td>{{ cour["id_sem"] }}</td>
+        <td>{{ cour["id_niv"] }}</td>
+        <td>{{ cour["code_pn"] }}</td>
+        <td>{{ cour["mutualite"] or "" }}</td>
+        <td>{{ cour["intitule"] or "" }}</td>
+        <td>{{ cour["nb_group_cm"] or "" }}</td>
+        <td>{{ cour["nb_group_tp"] or "" }}</td>
+        <td>{{ cour["nb_group_td"] or "" }}</td>
+        <td>{{ cour["remarque"] or "" }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="11">Aucun cours à afficher.</td>
+      </tr>
+      {% endfor %}
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
+
+<section class="selection-formation">
+  <h2>Choisir une formation</h2>
+  <form method="get">
+    <label for="formation">Formation du BUT :</label>
+    <select id="formation" name="departement" onchange="this.form.submit()">
+      <option value="" {% if not departement_selectionne %}selected{% endif %} hidden>Choisir une formation</option>
+      {% for dep in dep_noms %}
+      <option value="{{ dep }}" {% if dep == departement_selectionne %}selected{% endif %}>{{ dep }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</section>
+<div class="onglets">
+  <button data-cible="contenu-but1">BUT 1</button>
+  <button data-cible="contenu-but2">BUT 2</button>
+  <button data-cible="contenu-but3">BUT 3</button>
+</div>
+
+  <div class="contenus">
+  <section id="contenu-but1" hidden>
+    <h2>Analyse du BUT 1</h2>
+    {{ tableau_cours(cours_par_niveau["BUT 1"], departement_selectionne) }}
+  </section>
+
+  <section id="contenu-but2" hidden>
+    <h2>Analyse du BUT 2</h2>
+    {{ tableau_cours(cours_par_niveau["BUT 2"], departement_selectionne) }}
+  </section>
+
+  <section id="contenu-but3" hidden>
+    <h2>Analyse du BUT 3</h2>
+    {{ tableau_cours(cours_par_niveau["BUT 3"], departement_selectionne) }}
+  </section>
+  </div>
+
+</main>
+<script src="{{ url_for('static', filename='script/analyse.js') }}"></script>
 {% endblock %}
