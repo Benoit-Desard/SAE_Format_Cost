@@ -11,10 +11,9 @@
   <label for="formation">Formation du BUT :</label>
   <select id="formation" name="formation">
     <option value="" selected hidden>Choisir une formation</option>
-    <option value="chimie">Chimie</option>
-    <option value="gea">GEA</option>
-    <option value="informatique">Informatique</option>
-    <option value="qlio">QLIO</option>
+    {% for dep in dep_noms %}
+    <option value="{{ dep }}">{{ dep }}</option>
+    {% endfor %}
   </select>
   </section>
 <div class="onglets">
@@ -26,7 +25,14 @@
   <div class="contenus">
   <section id="contenu-but1" hidden>
     <h2>Analyse du BUT 1</h2>
-    <p>Les informations du BUT 1 iront ici.</p>
+    <table>
+      <tr>
+        <th>Nom du cours</th>
+        <th>Nombre d'étudiants</th>
+        <th>Nombre de groupes</th>
+        <th>Nombre de créneaux</th>
+      </tr>
+    </table>
   </section>
 
   <section id="contenu-but2" hidden>
