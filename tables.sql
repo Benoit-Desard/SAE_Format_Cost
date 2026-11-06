@@ -44,7 +44,10 @@ CREATE TABLE Cours (
 );
 
 CREATE TABLE Competence (
-  PRIMARY KEY (Code_Comp),
+  PRIMARY KEY (id_Parc, id_Sem, id_Niv, Code_Comp),
+  id_Parc INT NOT NULL,
+  id_Sem  INT NOT NULL,
+  id_Niv  INT NOT NULL,
   Code_Comp VARCHAR(255) NOT NULL,
   Nom_Comp VARCHAR(255),
   ECTS_Comp VARCHAR(255)
@@ -85,7 +88,10 @@ CREATE TABLE Lier (
 );
 
 CREATE TABLE Inclure (
-  PRIMARY KEY (Code_Comp, Code_UE),
+  PRIMARY KEY (id_Parc, id_Sem, id_Niv, Code_Comp, Code_UE),
+  id_Parc INT NOT NULL,
+  id_Sem  INT NOT NULL,
+  id_Niv  INT NOT NULL,
   Code_Comp VARCHAR(255) NOT NULL,
   Code_UE VARCHAR(255) NOT NULL
 );
@@ -173,6 +179,9 @@ ALTER TABLE Cours ADD FOREIGN KEY (id_Nb_HRsrc) REFERENCES Nb_Heure_Resrc (id_Nb
 ALTER TABLE Cours ADD FOREIGN KEY (id_Parc, id_Sem, id_Niv)
   REFERENCES Appartenir (id_Parc, id_Sem, id_Niv);
 
+ALTER TABLE Competence ADD FOREIGN KEY (id_Parc, id_Sem, id_Niv)
+  REFERENCES Appartenir (id_Parc, id_Sem, id_Niv);
+
 ALTER TABLE Departement ADD FOREIGN KEY (id_Info_Dep) REFERENCES Informations_Dep (id_Info_Dep);
 
 ALTER TABLE Enseigner ADD FOREIGN KEY (code_CNU) REFERENCES Discipline (code_CNU);
@@ -185,9 +194,11 @@ ALTER TABLE Evaluer ADD FOREIGN KEY (Code_Ep) REFERENCES Epreuve (Code_Ep);
 
 ALTER TABLE Lier ADD FOREIGN KEY (id_Parc, id_Sem, id_Niv, Code_PN)
   REFERENCES Cours (id_Parc, id_Sem, id_Niv, Code_PN);
-ALTER TABLE Lier ADD FOREIGN KEY (Code_Comp) REFERENCES Competence (Code_Comp);
+ALTER TABLE Lier ADD FOREIGN KEY (id_Parc, id_Sem, id_Niv, Code_Comp)
+  REFERENCES Competence (id_Parc, id_Sem, id_Niv, Code_Comp);
 
-ALTER TABLE Inclure ADD FOREIGN KEY (Code_Comp) REFERENCES Competence (Code_Comp);
+ALTER TABLE Inclure ADD FOREIGN KEY (id_Parc, id_Sem, id_Niv, Code_Comp)
+  REFERENCES Competence (id_Parc, id_Sem, id_Niv, Code_Comp);
 ALTER TABLE Inclure ADD FOREIGN KEY (Code_UE) REFERENCES UE (Code_UE);
 
 ALTER TABLE Informations_Niv ADD FOREIGN KEY (id_Niv) REFERENCES Niveau (id_Niv);
