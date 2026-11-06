@@ -499,12 +499,15 @@ def construire_valeur_heures(ligne, colonnes):
     return " / ".join(valeurs)
 
 
-def insertion_competences_ues(base, df):
+def insertion_competences_ues(base, df, id_parc, id_sem, id_niv):
     """
     Insère les compétences et les UEs dans la base de données à partir d'un DataFrame donné.
     Args:
         base: L'objet de base de données.
         df (pd.DataFrame): Le DataFrame contenant les données à insérer.
+        id_parc (int): L'identifiant du parcours.
+        id_sem (int): L'identifiant du semestre.
+        id_niv (int): L'identifiant du niveau.
     Returns:
         list: La liste des codes des compétences insérées.
     """
@@ -524,8 +527,17 @@ def insertion_competences_ues(base, df):
         if " " in code:
             continue
         if nature == "COMP":
-            if base.get_by_pk(interactBD.tables_ORM.Competence, code) is None:
+            cle_competence = (id_parc, id_sem, id_niv, code)
+            if (
+                base.get_by_pk(
+                    interactBD.tables_ORM.Competence, cle_competence
+                )
+                is None
+            ):
                 base.insert_competence(
+                    id_parc=id_parc,
+                    id_sem=id_sem,
+                    id_niv=id_niv,
                     code_comp=code,
                     nom_comp=nom,
                     ects_comp=ects,
@@ -543,9 +555,15 @@ def insertion_competences_ues(base, df):
         for code_ue in ues:
             if not code_ue.endswith(suffixe_comp.group(1)):
                 continue
-            cle = (code_comp, code_ue)
+            cle = (id_parc, id_sem, id_niv, code_comp, code_ue)
             if base.get_by_pk(interactBD.tables_ORM.Inclure, cle) is None:
-                base.insert_inclure(code_comp=code_comp, code_ue=code_ue)
+                base.insert_inclure(
+                    id_parc=id_parc,
+                    id_sem=id_sem,
+                    id_niv=id_niv,
+                    code_comp=code_comp,
+                    code_ue=code_ue,
+                )
 
     return competences
 
@@ -562,7 +580,9 @@ def insertion_cours(base, chemin_fichier, feuille, id_parc, id_sem, id_niv):
     if df is None:
         return
 
-    competences = insertion_competences_ues(base, df)
+    competences = insertion_competences_ues(
+        base, df, id_parc=id_parc, id_sem=id_sem, id_niv=id_niv
+    )
     col_pn = recherche_colonne_pn(df)
     col_intitules = recherche_nom_col(df, "Intitulés")
     col_nature = recherche_nom_col(df, "Nature")
