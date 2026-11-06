@@ -5,8 +5,18 @@
 {% endblock %}
 {% block main %}
 <main>
-<h1>Analyse des données</h1>
 
+<section class="selection-formation">
+  <h2>Choisir une formation</h2>
+  <label for="formation">Formation du BUT :</label>
+  <select id="formation" name="formation">
+    <option value="" selected hidden>Choisir une formation</option>
+    <option value="chimie">Chimie</option>
+    <option value="gea">GEA</option>
+    <option value="informatique">Informatique</option>
+    <option value="qlio">QLIO</option>
+  </select>
+  </section>
 <div class="onglets">
   <button data-cible="contenu-but1">BUT 1</button>
   <button data-cible="contenu-but2">BUT 2</button>
