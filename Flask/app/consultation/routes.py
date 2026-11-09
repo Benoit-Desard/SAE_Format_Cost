@@ -19,11 +19,18 @@ def consultation():
     connexion_active = getattr(app, "database_connection", None)
     connexion_bd = i.InteractBD(connexion_active.engine)
 
+    if request.args:
+        cours = cours_infos(connexion_bd, request.args.get("departement"), request.args.get("niveaux"), request.args.get("parcours"))
+        competences = competence_infos(connexion_bd, request.args.get("departement"), request.args.get("niveaux"), request.args.get("parcours"))
+    else:
+        cours = cours_infos(connexion_bd)
+        competences = competence_infos(connexion_bd)
+
     return render_template("consultation.html",
                             title="Consultation",
                             dep_noms=noms_dep(connexion_bd),
                             niv_noms=noms_niv(connexion_bd),
                             parc_noms=noms_parc(connexion_bd),
-                            les_cours=cours_infos(connexion_bd),
-                            les_comp=competence_infos(connexion_bd)
-                          )
+                            les_cours=cours,
+                            les_comp=competences
+                        )

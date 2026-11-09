@@ -25,6 +25,7 @@ from sql.tables_ORM import (
     Parcours,
     Semestre,
     UE,
+    Contenir
 )
 
 
