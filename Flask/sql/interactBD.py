@@ -25,6 +25,7 @@ from sql.tables_ORM import (
     Parcours,
     Semestre,
     UE,
+    Contenir
 )
 
 
@@ -101,21 +102,91 @@ class InteractBD:
         """
         return self.get_all(Appartenir)
 
-    def get_cours(self) -> list[Cours]:
+    def get_cours(
+        self, dep: str | None = "", niv: str | None = "", parc: str | None = ""
+    ) -> list[Cours]:
         """
-        Récupère toutes les instances de la table Cours.
+        Récupère les cours correspondant aux filtres facultatifs.
         Returns:
             list[Cours]: Une liste de toutes les instances de la table Cours.
         """
-        return self.get_all(Cours)
+        dep = "" if dep is None else dep
+        niv = "" if niv is None else niv
+        parc = "" if parc is None else parc
+        
+        if not (dep or niv or parc):
+            return self.get_all(Cours)
 
-    def get_competences(self) -> list[Competence]:
+        stmt = select(Cours).join(Cours.appartenance)
+        filters = []
+        niveau_joined = False
+
+        if dep:
+            stmt = (
+                stmt.join(Appartenir.niveau)
+                .join(Niveau.contenir)
+                .join(Contenir.departement)
+            )
+            filters.append(Departement.nom_dep == dep)
+            niveau_joined = True
+        if niv:
+            if not niveau_joined:
+                stmt = stmt.join(Appartenir.niveau)
+            filters.append(Niveau.nom_niv == niv)
+        if parc:
+            stmt = stmt.join(Appartenir.parcours)
+            filters.append(Parcours.nom_parc == parc)
+
+        return self.session.execute(stmt.where(*filters).distinct()).scalars().all()
+
+    def get_competence(
+        self, dep: str | None = "", niv: str | None = "", parc: str | None = ""
+    ) -> list[Competence]:
         """
-        Récupère toutes les instances de la table Competence.
+        Récupère les competence correspondant aux filtres facultatifs.
         Returns:
             list[Competence]: Une liste de toutes les instances de la table Competence.
         """
-        return self.get_all(Competence)
+        dep = "" if dep is None else dep
+        niv = "" if niv is None else niv
+        parc = "" if parc is None else parc
+        
+        if not (dep or niv or parc):
+            return self.get_all(Competence)
+
+        stmt = select(Competence).join(Competence.appartenance)
+        filters = []
+        niveau_joined = False
+
+        if dep:
+            stmt = (
+                stmt.join(Appartenir.niveau)
+                .join(Niveau.contenir)
+                .join(Contenir.departement)
+            )
+            filters.append(Departement.nom_dep == dep)
+            niveau_joined = True
+        if niv:
+            if not niveau_joined:
+                stmt = stmt.join(Appartenir.niveau)
+            filters.append(Niveau.nom_niv == niv)
+        if parc:
+            stmt = stmt.join(Appartenir.parcours)
+            filters.append(Parcours.nom_parc == parc)
+
+        return self.session.execute(stmt.where(*filters).distinct()).scalars().all()
+
+    def get_ue_competence(self, code_comp: str) -> list[str]:
+        """
+            Récupère les noms des UE liées à une compétence.
+        """
+        stmt = (
+            select(UE.nom_ue)
+            .join(UE.competences)
+            .where(Inclure.code_comp == code_comp)
+            .distinct()
+        )
+        return list(self.session.scalars(stmt).all())
 
     def get_departements(self) -> list[Departement]:
         """

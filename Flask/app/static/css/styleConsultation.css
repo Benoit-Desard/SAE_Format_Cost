@@ -1,0 +1,54 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f9f9f9;
+}
+
+#main-content {
+    display: flex;
+}
+
+#trie-selection {
+    display: flex;
+    flex-direction: column;
+    width: 30vw;
+}
+
+.tabs {
+    display: flex;
+    flex-direction: column;
+    width: 70vw;
+}
+
+/* Hide the radio inputs */
+.tabs input {
+    display: none;
+}
+
+/* Tab labels */
+.tabs label {
+    padding: 10px;
+    background: #eee;
+    cursor: pointer;
+    border: 1px solid #ccc;
+}
+
+.tabs label:hover {
+    background: #ddd;
+}
+
+/* Tab content */
+.tab-content {
+    display: none;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background: #fff;
+    line-height: 1.5;
+}
+
+/* Highlight active tab */
+#tab-cours:checked + label,
+#tab-competance:checked + label {
+    background: #4cafef;
+    color: white;
+}
